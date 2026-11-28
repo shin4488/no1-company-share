@@ -15,6 +15,7 @@ appContainer.get<SequelizeHandler>(types.SequelizeHandler);
 getFirebaseApp();
 
 const app = express();
+app.disable('x-powered-by');
 // JSONのリクエストボディを解析する。解析対象がないリクエストではbodyはundefinedのまま
 app.use(json());
 app.use(urlencoded({ extended: true }));
