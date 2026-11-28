@@ -20,6 +20,23 @@ export default defineNuxtConfig({
   },
   css: ['@mdi/font/css/materialdesignicons.css'],
   modules: ['@pinia/nuxt', 'vuetify-nuxt-module', '@vite-pwa/nuxt'],
+  routeRules: {
+    '/**': {
+      headers: {
+        'X-Content-Type-Options': 'nosniff',
+        'X-Frame-Options': 'DENY',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+      },
+    },
+  },
+  $production: {
+    routeRules: {
+      '/**': {
+        // 開発サーバーで付けると、ブラウザがlocalhostへの接続をHTTPSに固定する
+        headers: { 'Strict-Transport-Security': 'max-age=31536000' },
+      },
+    },
+  },
   nitro: {
     // サーバーのDI（inversify）はTypeScriptの旧仕様のデコレーターを使う
     esbuild: {
