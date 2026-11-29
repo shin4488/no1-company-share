@@ -78,7 +78,10 @@ export class SharedPostServiceImpl implements SharedPostService {
     const posts = parameter.posts;
     const companyImageUrls = await Promise.all(
       posts.map((post) =>
-        this.saveLogic.getCompanyImageUrl(post.companyHomepageUrl),
+        this.saveLogic.getCompanyImageUrl(
+          post.companyNumber,
+          post.companyHomepageUrl,
+        ),
       ),
     );
     const response: SharedPostPostResponse = { posts: [] };
@@ -101,9 +104,8 @@ export class SharedPostServiceImpl implements SharedPostService {
         transaction,
       );
 
-      // 会社マスタ更新
-      // ホームページURLや会社名変更対応できるように、投稿ごとに書き換える
-      // TODO:将来的には複数件一括でupsertしたい
+      // 会社マスタは、未登録の会社と、登録されていないホームページURLだけを登録する
+      // TODO:将来的には複数件一括で登録したい
       response.posts = await Promise.all(
         posts.map<Promise<SharedPostPostResponseItem>>(async (post, index) => {
           const responseItem = await this.saveLogic.createModels(
@@ -152,14 +154,16 @@ export class SharedPostServiceImpl implements SharedPostService {
     const posts = parameter.posts;
     const companyImageUrls = await Promise.all(
       posts.map((post) =>
-        this.saveLogic.getCompanyImageUrl(post.companyHomepageUrl),
+        this.saveLogic.getCompanyImageUrl(
+          post.companyNumber,
+          post.companyHomepageUrl,
+        ),
       ),
     );
     const response: SharedPostPutResponse = { posts: [] };
     await this.sequelizeHandler.transact(async (transaction) => {
-      // 会社マスタ更新
-      // ホームページURLや会社名変更対応できるように、投稿ごとに書き換える
-      // TODO:将来的には複数件一括でupsertしたい
+      // 会社マスタは、未登録の会社と、登録されていないホームページURLだけを登録する
+      // TODO:将来的には複数件一括で登録したい
       response.posts = await Promise.all(
         posts.map<Promise<SharedPostPutResponseItem>>(async (post, index) => {
           const responseItem = await this.saveLogic.createModels(

@@ -6,6 +6,7 @@
 
 // 「post-id」が存在すればpost-idのレコードのみを更新
 // 投稿の会社は変更できないため、「companyNumber」には投稿の法人番号を指定する。削除・通報された投稿は更新できない
+// 「companyName」「companyHomepageUrl」は、会社が未登録のときに会社の情報として登録する。登録済みの会社では変えず、ホームページURLが登録されていないときだけ「companyHomepageUrl」を登録する
 // prettier-ignore
 const requestBody = {
     "posts": [
