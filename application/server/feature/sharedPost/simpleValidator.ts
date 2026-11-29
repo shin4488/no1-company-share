@@ -1,5 +1,6 @@
 import { body, query } from 'express-validator';
 import { Message } from '@s/common/constant/message';
+import { httpUrlOptions } from '@s/common/constant/url';
 import { StringUtil } from '@c/util/stringUtil';
 import { ArrayUtil } from '@c/util/arrayUtil';
 
@@ -39,8 +40,8 @@ const sharedPostSaveBaseSimpleValidators = [
     .withMessage(
       `会社ホームページURL:${Message.maxLength(companyHomePageUrlLength)}`,
     )
-    .isURL()
-    .withMessage(`会社ホームページURL:${Message.invalidUrl}`),
+    .isURL(httpUrlOptions)
+    .withMessage(`会社ホームページURL:${Message.invalidHttpUrl}`),
   body('posts.*.remarks')
     .if((value?: string | null) => StringUtil.isNotEmpty(value))
     .isString()
