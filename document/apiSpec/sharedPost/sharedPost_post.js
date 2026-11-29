@@ -14,6 +14,7 @@ const requestBody = {
             // postingUserIdは「Authorization」ヘッダから取得可能であるためリクエストボディでは送ってもらわない
             "companyNumber": "C000000000001",
             "companyName": "テスト1株式会社",
+            // 空文字、または「http://」「https://」で始まるURL
             "companyHomepageUrl": "http://1.example.com",
             "remarks": "テスト備考1",
             "postDetails": [
