@@ -93,7 +93,10 @@
             <v-text-field
               v-model="companyHomepageUrl"
               :label="companyHomePageUrlInputLabelComputed"
-              clearable
+              :readonly="isCompanyHomepageUrlRegistered"
+              :clearable="!isCompanyHomepageUrlRegistered"
+              :hint="companyHomepageUrlHint"
+              :persistent-hint="isCompanyHomepageUrlRegistered"
               @focus="$event.target.select()"
               @blur="onBluredCompanyHomePageUrl"
             ></v-text-field>
@@ -197,6 +200,8 @@ export default defineComponent({
       isAutocompleteLoadingShown: false,
       imageAlternativeMessage: '',
       isImageLoadingShown: false,
+      isCompanyHomepageUrlRegistered: false,
+      companyHomepageShownCount: 0,
       resolveDialog: null,
 
       // 投稿関連
@@ -245,10 +250,21 @@ export default defineComponent({
       );
     },
     companyHomePageUrlInputLabelComputed: (): string => '会社ホームページURL',
+    companyHomepageUrlHint(): string {
+      return this.isCompanyHomepageUrlRegistered
+        ? '登録済みのURLは変更できません。'
+        : '';
+    },
     imageAlternativeMessageWithoutHomepage(): string {
       return `${this.companyHomePageUrlInputLabelComputed}入力後、画像が表示されます。`;
     },
     imageAlternativeMessageWithHomepage: (): string => '画像を取得できません。',
+    /**
+     * 登録済みのURLは保存で使われないため送らない。登録済みのURLが保存時の入力検査を通らない値でも、投稿を保存できるようにする
+     */
+    companyHomepageUrlToSave(): string {
+      return this.isCompanyHomepageUrlRegistered ? '' : this.companyHomepageUrl;
+    },
     hasImageAlternativeMessageComputed(): boolean {
       return StringUtil.isNotEmpty(this.imageAlternativeMessage);
     },
@@ -258,24 +274,18 @@ export default defineComponent({
       parameter: SharedPostDialogParameter,
     ): Promise<SharedPostDialogResult | void> {
       this.isOpenDialog = true;
-      const homepageUrl = parameter.companyHomepageUrl;
-      const imageUrl = parameter.companyImageUrl;
-      const hasHomePage = StringUtil.isNotEmpty(homepageUrl);
-      const hasImage = StringUtil.isNotEmpty(imageUrl);
-      const hasHomePageNoImage = hasHomePage && !hasImage;
-      const hasNoHomePageNoImage = !(hasHomePage || hasImage);
-      this.imageAlternativeMessage = hasHomePageNoImage
-        ? this.imageAlternativeMessageWithHomepage
-        : hasNoHomePageNoImage
-          ? this.imageAlternativeMessageWithoutHomepage
-          : '';
       const companyNumber = parameter.companyNumber;
       const companyName = parameter.companyName;
       this.postId = parameter.postId;
       this.companyNumber = companyNumber;
       this.companyName = companyName;
-      this.companyHomepageUrl = homepageUrl;
-      this.companyImageUrl = imageUrl;
+      this.showCompanyHomepage(
+        parameter.companyHomepageUrl,
+        parameter.companyImageUrl,
+      );
+      // 既存の投稿のホームページURLは、会社に登録されている値
+      this.isCompanyHomepageUrlRegistered =
+        this.isEditMode && StringUtil.isNotEmpty(parameter.companyHomepageUrl);
       this.remarks = parameter.remarks;
       this.updatedAt = parameter.updatedAt;
       this.postDetails = parameter.postDetails.map((x) => ({
@@ -290,6 +300,8 @@ export default defineComponent({
             text: companyName,
             value: companyNumber,
             disabled: true,
+            registeredHomepageUrl: parameter.companyHomepageUrl,
+            registeredImageUrl: parameter.companyImageUrl,
           },
         ];
       } else {
@@ -350,7 +362,7 @@ export default defineComponent({
           {
             companyNumber: this.companyNumber,
             companyName: this.companyName,
-            companyHomepageUrl: this.companyHomepageUrl,
+            companyHomepageUrl: this.companyHomepageUrlToSave,
             remarks: this.remarks,
             postDetails: this.postDetails.map((detail) => ({
               no1Content: detail.no1Content,
@@ -369,9 +381,7 @@ export default defineComponent({
         throw new Error('api error');
       }
 
-      const responsePost = (responsePosts as SharedPostPostResponseItem[])[0];
-      this.postId = StringUtil.ifEmpty(responsePost.id);
-      this.updatedAt = StringUtil.ifEmpty(responsePost.updatedAt);
+      this.showSavedPost((responsePosts as SharedPostPostResponseItem[])[0]);
     },
     async calloutForExistingPost() {
       const request: SharedPostPutRequest = {
@@ -380,7 +390,7 @@ export default defineComponent({
             id: this.postId,
             companyNumber: this.companyNumber,
             companyName: this.companyName,
-            companyHomepageUrl: this.companyHomepageUrl,
+            companyHomepageUrl: this.companyHomepageUrlToSave,
             remarks: this.remarks,
             postDetails: this.postDetails.map((detail) => ({
               no1Content: detail.no1Content,
@@ -399,9 +409,19 @@ export default defineComponent({
         throw new Error('api error');
       }
 
-      const responsePost = (responsePosts as SharedPostPutResponseItem[])[0];
-      this.postId = StringUtil.ifEmpty(responsePost.id);
-      this.updatedAt = StringUtil.ifEmpty(responsePost.updatedAt);
+      this.showSavedPost((responsePosts as SharedPostPutResponseItem[])[0]);
+    },
+    // 登録済みの会社では、会社名・ホームページURL・画像が入力と違う値で保存されていることがあるため、保存後の値に置き換える
+    showSavedPost(
+      savedPost: SharedPostPostResponseItem | SharedPostPutResponseItem,
+    ): void {
+      this.postId = StringUtil.ifEmpty(savedPost.id);
+      this.updatedAt = StringUtil.ifEmpty(savedPost.updatedAt);
+      this.companyName = StringUtil.ifEmpty(savedPost.companyName);
+      this.companyHomepageUrl = StringUtil.ifEmpty(
+        savedPost.companyHomepageUrl,
+      );
+      this.companyImageUrl = StringUtil.ifEmpty(savedPost.companyImageUrl);
     },
     async onClickedCloseButton(): Promise<void> {
       const confirmDialog = this.$refs.confirmDialog as InstanceType<
@@ -457,6 +477,8 @@ export default defineComponent({
         value: StringUtil.ifEmpty(x.number),
         disabled: x.isPostedByLoginUser || false,
         subtitle: x.isPostedByLoginUser ? '自分の投稿があります' : undefined,
+        registeredHomepageUrl: StringUtil.ifEmpty(x.homepageUrl),
+        registeredImageUrl: StringUtil.ifEmpty(x.imageUrl),
       }));
 
       this.isAutocompleteLoadingShown = false;
@@ -475,13 +497,47 @@ export default defineComponent({
       const selectedCompanyName = selectedCompanySelectItem?.text;
       this.companyName = StringUtil.ifEmpty(selectedCompanyName);
       this.companyNumber = selectedCompanyNumber;
+      const registeredHomepageUrl = StringUtil.ifEmpty(
+        selectedCompanySelectItem?.registeredHomepageUrl,
+      );
+      const registeredImageUrl = StringUtil.ifEmpty(
+        selectedCompanySelectItem?.registeredImageUrl,
+      );
       this.selectableCompanies = [
         {
           text: this.companyName,
           value: this.companyNumber,
           disabled: false,
+          registeredHomepageUrl,
+          registeredImageUrl,
         },
       ];
+
+      const wasCompanyHomepageUrlRegistered =
+        this.isCompanyHomepageUrlRegistered;
+      this.isCompanyHomepageUrlRegistered = StringUtil.isNotEmpty(
+        registeredHomepageUrl,
+      );
+      if (this.isCompanyHomepageUrlRegistered) {
+        this.showCompanyHomepage(registeredHomepageUrl, registeredImageUrl);
+      } else if (wasCompanyHomepageUrlRegistered) {
+        // 表示中のURLと画像は直前に選んでいた会社の登録内容であるため、消して入力できるようにする
+        this.showCompanyHomepage('', '');
+      }
+    },
+    showCompanyHomepage(homepageUrl: string, imageUrl: string): void {
+      this.companyHomepageShownCount++;
+      const hasHomePage = StringUtil.isNotEmpty(homepageUrl);
+      const hasImage = StringUtil.isNotEmpty(imageUrl);
+      const hasHomePageNoImage = hasHomePage && !hasImage;
+      const hasNoHomePageNoImage = !(hasHomePage || hasImage);
+      this.imageAlternativeMessage = hasHomePageNoImage
+        ? this.imageAlternativeMessageWithHomepage
+        : hasNoHomePageNoImage
+          ? this.imageAlternativeMessageWithoutHomepage
+          : '';
+      this.companyHomepageUrl = homepageUrl;
+      this.companyImageUrl = imageUrl;
     },
     onClickedNo1ContentDeleteButton(detailIndex: number): void {
       this.postDetails.splice(detailIndex, 1);
@@ -497,6 +553,11 @@ export default defineComponent({
       });
     },
     async onBluredCompanyHomePageUrl() {
+      // 登録済みのURLでは、登録済みの画像を表示したままにする
+      if (this.isCompanyHomepageUrlRegistered) {
+        return;
+      }
+
       if (StringUtil.isEmpty(this.companyHomepageUrl)) {
         this.imageAlternativeMessage =
           this.imageAlternativeMessageWithoutHomepage;
@@ -504,6 +565,7 @@ export default defineComponent({
         return;
       }
 
+      const shownCountAtRequest = this.companyHomepageShownCount;
       this.isImageLoadingShown = true;
       this.imageAlternativeMessage = this.imageAlternativeMessageWithHomepage;
       const parameterQuery: OpenGraphGetRequest = {
@@ -515,6 +577,10 @@ export default defineComponent({
         parameterQuery,
       );
       this.isImageLoadingShown = false;
+      // 取得を待つ間に会社を選んで入力欄のURLと画像が置き換わったときは、置き換えた後の表示を残す
+      if (shownCountAtRequest !== this.companyHomepageShownCount) {
+        return;
+      }
       // 会社URLを入力したがOG画像を取得できない時は画像URLをクリアする
       if (result === null) {
         this.companyImageUrl = '';
@@ -535,6 +601,7 @@ export default defineComponent({
       this.isAutocompleteLoadingShown = false;
       this.imageAlternativeMessage = '';
       this.isImageLoadingShown = false;
+      this.isCompanyHomepageUrlRegistered = false;
 
       this.postId = '';
       this.companyNumber = '';

@@ -1,4 +1,6 @@
-export interface SharedPostPostResponseItem {
+import { SharedPostSavedCompany } from './sharedPostSavedCompany';
+
+export interface SharedPostPostResponseItem extends SharedPostSavedCompany {
   key: string | null;
   id: string;
   updatedAt: string;
