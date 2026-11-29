@@ -9,13 +9,24 @@ import { ArrayUtil } from '@c/util/arrayUtil';
 
 export default defineNuxtPlugin((nuxtApp) => {
   const { $accessor } = nuxtApp;
-  const localPort = useRequestEvent()?.node.req.socket.localPort;
+  const pageRequest = useRequestEvent()?.node.req;
+  const localPort = pageRequest?.socket.localPort;
+  // 受け取った転送ヘッダーの後ろに、ページの要求を実際に送ってきた接続元を足す（リバースプロキシと同じ形）。利用者が付けた値は右端にならない
+  const forwardedFor = [
+    pageRequest?.headers['x-forwarded-for'],
+    pageRequest?.socket.remoteAddress,
+  ]
+    .flat()
+    .filter(Boolean)
+    .join(', ');
   const api = create({
     // SSRでは、要求を受けたサーバー自身のAPIへループバックで接続する
     baseURL:
       typeof window === 'undefined'
         ? `http://127.0.0.1:${localPort || process.env.PORT || 3000}/api/v1`
         : '/api/v1',
+    // SSRでは、APIがページを要求した利用者ごとに回数を数えられるよう、接続元を伝える
+    headers: forwardedFor ? { 'X-Forwarded-For': forwardedFor } : {},
     // APIのExpressは配列のクエリを「key=a&key=b」の形で受け取る
     paramsSerializer: { indexes: null },
   });
