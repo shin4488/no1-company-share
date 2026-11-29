@@ -15,7 +15,7 @@ yarn build
 yarn start
 ```
 
-`yarn start` loads an existing `.env` and runs the Nitro server built in `.output/`. To run the real API write tests, set `NO1_TEST_DATABASE_URL` to a dedicated local PostgreSQL database whose name starts with `codex_no1_`, then run `yarn test:integration`. These tests write to that database. Do not point them at production or a shared development database.
+`yarn start` loads an existing `.env` and runs the Nitro server built in `.output/`. It listens on `127.0.0.1` only, because the reverse proxy on the same host is the only client; set `NITRO_HOST` (for example `0.0.0.0` inside a container) to accept connections from other hosts. To run the real API write tests, set `NO1_TEST_DATABASE_URL` to a dedicated local PostgreSQL database whose name starts with `codex_no1_`, then run `yarn test:integration`. These tests write to that database. Do not point them at production or a shared development database.
 
 The Firebase authentication tests use local fixtures. The service worker adds the current Firebase ID token to same-origin page navigations, and the server verifies it before the first render. The client subscribes to Firebase authentication changes only after the Nuxt app is mounted, and only the latest notification may update the store. When the signed-in user changes, the post lists reload, and a user who signs out on the bookmark or my-post page returns to home.
 
