@@ -16,6 +16,8 @@ getFirebaseApp();
 
 const app = express();
 app.disable('x-powered-by');
+// 同じサーバのリバースプロキシとSSR（どちらもループバックから接続する）が付けたX-Forwarded-Forだけを信頼し、request.ipを利用者の接続元にする
+app.set('trust proxy', 'loopback');
 // JSONのリクエストボディを解析する。解析対象がないリクエストではbodyはundefinedのまま
 app.use(json());
 app.use(urlencoded({ extended: true }));
