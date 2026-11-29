@@ -1,3 +1,4 @@
+import { useRequestEvent } from '#app';
 import plugin from '../plugins/02.axios';
 
 function setup(token = 'test-id-token') {
@@ -80,4 +81,41 @@ test('配列のクエリは同じ名前を繰り返して送る', () => {
   );
   expect([...uri.searchParams.keys()]).toEqual(['pageUris', 'pageUris']);
   expect(uri.searchParams.getAll('pageUris')).toEqual(pageUris);
+});
+
+describe('SSR中のAPI通信で伝える接続元', () => {
+  async function sentForwardedFor(pageRequest) {
+    useRequestEvent.mockReturnValueOnce(
+      pageRequest && { node: { req: pageRequest } },
+    );
+    const { api } = setup();
+    let config;
+    api.defaults.adapter = (request) => {
+      config = request;
+      return Promise.resolve({
+        data: { messages: [] },
+        status: 200,
+        config: request,
+        headers: {},
+      });
+    };
+    await api.get('/shared-posts/');
+    return config.headers.get('X-Forwarded-For');
+  }
+  const socket = { localPort: 3000, remoteAddress: '127.0.0.1' };
+
+  test('受け取った転送ヘッダーの後ろに、ページを要求した接続元を足して送る', async () => {
+    expect(
+      await sentForwardedFor({
+        headers: { 'x-forwarded-for': '192.0.2.9, 203.0.113.1' },
+        socket,
+      }),
+    ).toBe('192.0.2.9, 203.0.113.1, 127.0.0.1');
+  });
+  test('転送ヘッダーがなければ、ページを要求した接続元だけを送る', async () => {
+    expect(await sentForwardedFor({ headers: {}, socket })).toBe('127.0.0.1');
+  });
+  test('ブラウザからのAPI通信には転送ヘッダーを付けない', async () => {
+    expect(await sentForwardedFor(undefined)).toBeUndefined();
+  });
 });
