@@ -13,6 +13,9 @@ import {
 } from './definition/apiSpec/gbizCompanyResponse';
 import { StringUtil } from '@c/util/stringUtil';
 
+// 外部APIの応答が返らないときに、会社検索の要求を待たせ続けない
+const requestTimeoutMs = 10_000;
+
 @injectable()
 export class ExternalCompanyLogicImpl implements ExternalCompanyLogic {
   public async getExternalCompany(
@@ -37,6 +40,7 @@ export class ExternalCompanyLogicImpl implements ExternalCompanyLogic {
         {
           headers: gbizRequestHeader,
           params: gbizReuqestQuery,
+          timeout: requestTimeoutMs,
         },
       );
       const companyResultData = companyResult.data;
