@@ -71,6 +71,22 @@ function isAllowedPageUri(pageUri: string): boolean {
   }
 }
 
+/**
+ * ページのURLを基準に、相対パスやスキームを省いた指定を絶対URLにする。http・https以外のURLと、URLとして解釈できない指定は空文字にする
+ */
+function toHttpUrl(content: string, pageUri: string): string {
+  // 空の指定をページのURLとして解決しない
+  if (StringUtil.isEmpty(content.trim())) {
+    return '';
+  }
+  try {
+    const url = new URL(content, pageUri);
+    return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
+  } catch {
+    return '';
+  }
+}
+
 @injectable()
 export class OpenGraphLogicImpl implements OpenGraphLogic {
   public async getOpenGraph(
@@ -168,9 +184,7 @@ export class OpenGraphLogicImpl implements OpenGraphLogic {
       const contentString = StringUtil.ifEmpty(content);
       switch (property) {
         case 'og:image':
-          openGraphResult.image = contentString.startsWith('/')
-            ? `${pageUri}${contentString}`
-            : contentString;
+          openGraphResult.image = toHttpUrl(contentString, pageUri);
           break;
 
         default:
