@@ -2,7 +2,7 @@
   <v-card>
     <!-- Vue側でエスケープ処理を行ってくれるため、onerrorやscriptタグなどの入力値処理は行っていない -->
     <!-- https://ja.vuejs.org/guide/best-practices/security.html#html-content -->
-    <!-- Vueはhrefのjavascript: URLを防がないため、会社ホームページURLはAPIの入力検査でURL形式に限っている -->
+    <!-- Vueはhrefのjavascript: URLを防がないため、会社ホームページURLはAPIの入力検査でhttp・httpsのURLに限っている -->
     <v-card-title>
       <a
         v-if="hasCompanyUrl"

@@ -7,6 +7,7 @@
 // 「post-id」が存在すればpost-idのレコードのみを取得
 // prettier-ignore
 const requestQuery = {
+    // 1以上100以下の整数。省略時は100
     "limit": 30,
     "baseDateTime": '2022-04-28 10:30:59.999'
 };

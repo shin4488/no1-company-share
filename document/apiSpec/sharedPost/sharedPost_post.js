@@ -4,6 +4,7 @@
 // method:POST
 // base.js記載の「Authorization」にログインユーザIDトークンが有効なときのみ使用可能
 // 同じユーザーが同じ企業について持てる投稿（削除・通報されていないもの）は1件。同じ企業を1回の要求に2件以上含めることもできない
+// 「companyName」「companyHomepageUrl」は、会社が未登録のときに会社の情報として登録する。登録済みの会社では変えず、ホームページURLが登録されていないときだけ「companyHomepageUrl」を登録する
 
 // prettier-ignore
 const requestBody = {
@@ -14,6 +15,7 @@ const requestBody = {
             // postingUserIdは「Authorization」ヘッダから取得可能であるためリクエストボディでは送ってもらわない
             "companyNumber": "C000000000001",
             "companyName": "テスト1株式会社",
+            // 空文字、または「http://」「https://」で始まるURL
             "companyHomepageUrl": "http://1.example.com",
             "remarks": "テスト備考1",
             "postDetails": [

@@ -1,5 +1,6 @@
 import { body, query } from 'express-validator';
 import { Message } from '@s/common/constant/message';
+import { httpUrlOptions } from '@s/common/constant/url';
 import { StringUtil } from '@c/util/stringUtil';
 import { ArrayUtil } from '@c/util/arrayUtil';
 
@@ -39,8 +40,8 @@ const sharedPostSaveBaseSimpleValidators = [
     .withMessage(
       `会社ホームページURL:${Message.maxLength(companyHomePageUrlLength)}`,
     )
-    .isURL()
-    .withMessage(`会社ホームページURL:${Message.invalidUrl}`),
+    .isURL(httpUrlOptions)
+    .withMessage(`会社ホームページURL:${Message.invalidHttpUrl}`),
   body('posts.*.remarks')
     .if((value?: string | null) => StringUtil.isNotEmpty(value))
     .isString()
@@ -69,13 +70,18 @@ const sharedPostSaveBaseSimpleValidators = [
     .withMessage(`No.1区分:${Message.isNumericString}`),
 ];
 
+// 最大は、取得件数上限を省略したときに取得する件数と同じ
+const postListLimitRange = { min: 1, max: 100 };
+
 export const sharedPostGetSimpleValidators = [
   // 取得件数上限は非必須のため、空時はチェックに引っかからないようにする
   // 他のクエリパラメータも同様
   query('limit')
     .if((value?: string | null) => StringUtil.isNotEmpty(value))
-    .isNumeric()
-    .withMessage(`取得件数上限:${Message.isNumericString}`),
+    .isInt(postListLimitRange)
+    .withMessage(
+      `取得件数上限:${Message.intRange(postListLimitRange.min, postListLimitRange.max)}`,
+    ),
   query('baseDateTime')
     .if((value?: string | null) => StringUtil.isNotEmpty(value))
     .isISO8601()

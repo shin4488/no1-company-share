@@ -60,6 +60,19 @@ test.each(['', 'ふくい'])('会社名「%s」で検索できる', async (compa
   });
 });
 
+// 会社名の保存時の上限と同じ100文字までを検索できる
+test.each([
+  [100, 200, []],
+  [101, 400, [{ message: '会社名は100文字以下で入力してください。' }]],
+])('会社名%d文字の検索は%dを返す', async (length, status, messages) => {
+  const response = await fetch(
+    `${base}/companies/?companyName=${encodeURIComponent('会'.repeat(length))}`,
+  );
+  expect(response.status).toBe(status);
+  expect((await response.json()).messages).toEqual(messages);
+  expect(service.getCompanies).toHaveBeenCalledTimes(status === 200 ? 1 : 0);
+});
+
 test.each([
   ['会社名がない', ''],
   ['会社名が複数ある', '?companyName=a&companyName=b'],

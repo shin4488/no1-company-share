@@ -106,16 +106,18 @@ describe('共有投稿の入力契約', () => {
     ).toEqual(expected);
   });
 
+  // 保存したURLはカードのリンク先になるため、http・httpsで始まるURLだけを受け付ける
+  const invalidUrl = rejected(
+    '会社ホームページURL:http://またはhttps://で始まる有効なURLを入力してください。',
+  );
   test.each([
     ['https://example.com/company', accepted],
-    [
-      'not a URL',
-      rejected('会社ホームページURL:有効なURLを入力してください。'),
-    ],
-    [
-      'javascript:alert(1)',
-      rejected('会社ホームページURL:有効なURLを入力してください。'),
-    ],
+    ['http://example.com/', accepted],
+    ['not a URL', invalidUrl],
+    ['javascript:alert(1)', invalidUrl],
+    ['example.com', invalidUrl],
+    ['//example.com/company', invalidUrl],
+    ['ftp://example.com/', invalidUrl],
   ])('会社URL %s の扱いを維持する', async (url, expected) => {
     expect(
       await postSharedPost({ ...validPost(), companyHomepageUrl: url }),
@@ -136,7 +138,7 @@ describe('共有投稿の入力契約', () => {
   });
 
   test.each([
-    ['limit', 'abc', '取得件数上限:数字を入力してください。'],
+    ['limit', 'abc', '取得件数上限:1以上100以下の整数を入力してください。'],
     ['baseDateTime', 'invalid', '取得基準日時:日時形式で入力してください。'],
     [
       'isMyPostOnly',

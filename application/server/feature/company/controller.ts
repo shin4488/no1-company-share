@@ -10,6 +10,7 @@ import { StringUtil } from '@c/util/stringUtil';
 import { wrapAction } from '@s/common/middleware/controllerCatcher';
 import { throwIfHasSimpleValidationResult } from '@s/common/middleware/simpleValidationResult';
 import { authorizationFirebaseUser } from '@s/common/middleware/firebaseAuthorization';
+import { apiRateLimiter } from '@s/common/middleware/apiRateLimit';
 import { authorizeCompanyUpdate } from './authorizeUpdate';
 
 /**
@@ -51,6 +52,8 @@ companyRouter.get(
   CompanyController.companyGetEndpoint,
   // ログイン中は、自分の投稿がある企業を候補で選べなくするためにユーザーIDを取得する
   authorizationFirebaseUser(false),
+  // 検索のたびに外部の会社検索APIを呼ぶため、未ログインの要求も含めて回数を制限する
+  apiRateLimiter,
   companySimpleValidators,
   throwIfHasSimpleValidationResult,
   wrapAction(CompanyController.getCompanies),

@@ -7,19 +7,33 @@ import CompanyMaster, {
 
 @injectable()
 export class CompanyMasterDaoImpl implements CompanyMasterDao {
-  public async upsertCompany(
+  public async findCompany(
+    companyNumber: string,
+  ): Promise<CompanyMaster | null> {
+    return await CompanyMaster.findByPk(companyNumber);
+  }
+
+  public async createCompanyIfAbsent(
     company: CompanyMasterModelAttribute,
     transaction: Transaction,
   ): Promise<CompanyMaster> {
-    const [upsertedCompanyMaster] = await CompanyMaster.upsert(
-      {
-        companyNumber: company.companyNumber,
-        companyJapaneseName: company.companyJapaneseName,
-        imageUrl: company.imageUrl,
-        homepageUrl: company.homepageUrl,
-      },
-      { transaction },
+    // 同じ会社の最初の投稿が同時に届いても、主キーの重複でどちらかを失敗させない
+    await CompanyMaster.bulkCreate(
+      [
+        {
+          companyNumber: company.companyNumber,
+          companyJapaneseName: company.companyJapaneseName,
+          imageUrl: company.imageUrl,
+          homepageUrl: company.homepageUrl,
+        },
+      ],
+      { ignoreDuplicates: true, transaction },
     );
-    return upsertedCompanyMaster;
+    const registeredCompany = await CompanyMaster.findByPk(
+      company.companyNumber,
+      { transaction, lock: transaction.LOCK.NO_KEY_UPDATE },
+    );
+    // 直前に登録を試みているため、検索結果はnullになり得ない想定
+    return registeredCompany as CompanyMaster;
   }
 }

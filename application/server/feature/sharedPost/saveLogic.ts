@@ -31,7 +31,15 @@ export class SharedPostSaveLogicImpl implements SharedPostSaveLogic {
   }
 
   // 会社画像は日次バッチでデータ保存するが、バッチ実行まではデータ保存されないため会社マスタ作成時に一度画像保存しておく
-  public async getCompanyImageUrl(companyHomepageUrl: string): Promise<string> {
+  public async getCompanyImageUrl(
+    companyNumber: string,
+    companyHomepageUrl: string,
+  ): Promise<string> {
+    const company = await this.companyMasterDao.findCompany(companyNumber);
+    if (StringUtil.isNotEmpty(company?.homepageUrl)) {
+      return '';
+    }
+
     const ogResult = await this.openGraphLogic.getOpenGraph(
       companyHomepageUrl,
       [OpenGraphType.IMAGE],
@@ -45,7 +53,7 @@ export class SharedPostSaveLogicImpl implements SharedPostSaveLogic {
     transaction: Transaction,
     createSharedPost: (company: companyMaster) => Promise<sharedPost>,
   ): Promise<SharedPostSaveResult> {
-    const company = await this.companyMasterDao.upsertCompany(
+    const company = await this.companyMasterDao.createCompanyIfAbsent(
       {
         companyNumber: parameter.companyNumber,
         companyJapaneseName: parameter.companyName,
@@ -54,6 +62,19 @@ export class SharedPostSaveLogicImpl implements SharedPostSaveLogic {
       },
       transaction,
     );
+    // 会社名・ホームページURLは同じ会社のほかのユーザーの投稿にも表示されるため、登録済みの内容を投稿の入力で変えない
+    if (
+      StringUtil.isEmpty(company.homepageUrl) &&
+      StringUtil.isNotEmpty(parameter.companyHomepageUrl)
+    ) {
+      await company.update(
+        {
+          homepageUrl: parameter.companyHomepageUrl,
+          imageUrl: companyImageUrl,
+        },
+        { transaction },
+      );
+    }
 
     const createdPost = await createSharedPost(company);
 
