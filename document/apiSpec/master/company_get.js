@@ -5,7 +5,7 @@
 
 // prettier-ignore
 const requestQueryParameter = {
-  // 入力欄が空のときも空文字で指定する
+  // 入力欄が空のときも空文字で指定する。100文字まで
   "companyName": "テス"
 };
 
@@ -36,6 +36,10 @@ const errorResponseBody = {
     // 「companyName」がないとき、または複数あるとき
     {
       "message": "会社名は文字を入力してください。"
+    },
+    // 「companyName」が100文字を超えるとき
+    {
+      "message": "会社名は100文字以下で入力してください。"
     }
   ],
   "data": null

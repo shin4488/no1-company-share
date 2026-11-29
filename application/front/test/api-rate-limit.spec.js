@@ -11,6 +11,7 @@ import { userRouter } from '../../server/feature/user/controller';
 import { bookmarkRouter } from '../../server/feature/bookmark/controller';
 import { sharedPostRouter } from '../../server/feature/sharedPost/controller';
 import { openGraphRouter } from '../../server/feature/openGraph/controller';
+import { companyRouter } from '../../server/feature/company/controller';
 import { userDevelopmentRouter } from '../../server/feature/development/user/controller';
 
 vi.mock('firebase-admin/auth', () => ({ getAuth: vi.fn() }));
@@ -19,7 +20,7 @@ vi.mock('../../server/common/dependencyInjection/inversify.config', () => ({
 }));
 
 // HTTP、認証ミドルウェア、実ルート、入力検証、エラー変換は本物を使う。
-// Firebaseの検証とDBに接続するサービスだけを境界で差し替える。
+// Firebaseの検証と、DB・外部APIに接続するサービスだけを境界で差し替える。
 const service = {
   save: vi.fn(),
   getBookmarks: vi.fn(),
@@ -31,6 +32,7 @@ const service = {
   deleteSharedPostsLogically: vi.fn(),
   reportSharedPosts: vi.fn(),
   getOpenGraph: vi.fn(),
+  getCompanies: vi.fn(),
 };
 const validUser = {
   iconImageUrl: 'https://example.com/icon.png',
@@ -51,6 +53,7 @@ const routes = [
     'deleteSharedPostsLogically',
   ],
   ['POST', '/reported-shared-posts/', { posts: [] }, 'reportSharedPosts'],
+  ['GET', '/companies/?companyName=a', undefined, 'getCompanies'],
   ['POST', '/development/users', {}, null],
 ];
 let server;
@@ -68,6 +71,7 @@ beforeAll(async () => {
     bookmarkRouter,
     sharedPostRouter,
     openGraphRouter,
+    companyRouter,
     userDevelopmentRouter,
   );
   app.use('/api/v1/localhost', router);
@@ -104,6 +108,7 @@ beforeEach(() => {
         types.BookmarkService,
         types.SharedPostService,
         types.OpenGraphService,
+        types.CompanyService,
       ].includes(type)
     ) {
       return service;
@@ -153,7 +158,7 @@ async function exhaust(options = {}) {
   expect(responses.every((response) => response.status === 200)).toBe(true);
 }
 
-test.each(routes.slice(0, 9))(
+test.each(routes.slice(0, 10))(
   '%s %s の正常処理とサービス呼び出しを維持する',
   async (method, path, body, operation) => {
     const response = await request(method, path, body);
@@ -213,6 +218,22 @@ test('匿名の公開GETはIP枠を使い、転送ヘッダーや無効トーク
   });
   expect(response.status).toBe(429);
   expect((await request('GET', '/shared-posts/')).status).toBe(200);
+});
+
+test('未ログインの会社検索も匿名のIP枠で数え、上限後は外部の会社検索を呼ばない', async () => {
+  const search = (options) =>
+    request('GET', '/companies/?companyName=a', undefined, options);
+  const responses = await Promise.all(
+    Array.from({ length: 120 }, () => search({ uid: null })),
+  );
+  expect(responses.every((response) => response.status === 200)).toBe(true);
+  vi.clearAllMocks();
+  expect((await search({ uid: null })).status).toBe(429);
+  expect(
+    (await request('GET', '/shared-posts/', undefined, { uid: null })).status,
+  ).toBe(429);
+  expect(service.getCompanies).not.toHaveBeenCalled();
+  expect((await search()).status).toBe(200);
 });
 
 test('入力不正とサービス失敗は従来の400/500で返り、枠にも数える', async () => {
