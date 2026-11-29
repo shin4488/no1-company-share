@@ -43,6 +43,11 @@ const responseBody = {
                 "key": "C0001",
                 "id": "C000000000001cDYrCmleUFhpDok0klZxvCpZVJt120220515103059999",
                 "updatedAt": "2022-05-15T01:30:59.999Z",
+                // 保存後に登録されている会社の情報。投稿取得の同じ名前の項目と同じ値
+                // 登録済みの会社では、要求の「companyName」「companyHomepageUrl」と異なることがある
+                "companyName": "テスト1株式会社",
+                "companyHomepageUrl": "http://1.example.com",
+                "companyImageUrl": "http://11.example.com"
             }
         ]
     }

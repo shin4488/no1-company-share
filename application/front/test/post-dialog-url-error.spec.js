@@ -28,7 +28,7 @@ const rejectedBy = (config) =>
     : `会社ホームページURL:${invalidUrlMessage}`;
 
 // 画面と同じAPI通信の設定（エラーメッセージの表示を含む）を使い、送信直前で要求を記録して400を返す。
-// 会社を検索しないよう、既存の投稿の編集として開く
+// 会社を検索しないよう、ホームページURLが登録されていない会社の、既存の投稿の編集として開き、URLを入力する
 async function openDialogWithSchemelessUrl() {
   const showError = vi.fn();
   const showInfo = vi.fn();
@@ -41,7 +41,10 @@ async function openDialogWithSchemelessUrl() {
   const api = plugin({ $accessor: accessor }).provide.axios;
   const requests = [];
   api.defaults.adapter = (config) => {
-    requests.push(`${config.method} ${config.url}`);
+    requests.push({
+      request: `${config.method} ${config.url}`,
+      body: config.data === undefined ? undefined : JSON.parse(config.data),
+    });
     const response = {
       status: 400,
       data: { messages: [{ message: rejectedBy(config) }], data: null },
@@ -65,7 +68,7 @@ async function openDialogWithSchemelessUrl() {
       postId: 'post-1',
       companyNumber: '1000000000001',
       companyName: '株式会社ABC',
-      companyHomepageUrl: 'example.com',
+      companyHomepageUrl: '',
       companyImageUrl: '',
       remarks: '',
       updatedAt: '2026-10-01T00:00:00.000Z',
@@ -74,6 +77,9 @@ async function openDialogWithSchemelessUrl() {
       ],
     })
     .then(closed);
+  await flushPromises();
+  urlInput().value = 'example.com';
+  urlInput().dispatchEvent(new Event('input', { bubbles: true }));
   await flushPromises();
   return { wrapper, requests, showError, showInfo, closed };
 }
@@ -93,7 +99,7 @@ describe('スキームのない会社ホームページURL', () => {
       await openDialogWithSchemelessUrl();
     urlInput().dispatchEvent(new FocusEvent('blur'));
     await flushPromises();
-    expect(requests).toEqual(['get /open-graph/']);
+    expect(requests.map((x) => x.request)).toEqual(['get /open-graph/']);
     expect(showError).toHaveBeenCalledWith(invalidUrlMessage);
     expect(document.body.textContent).toContain('画像を取得できません。');
     wrapper.unmount();
@@ -106,7 +112,10 @@ describe('スキームのない会社ホームページURL', () => {
       .find((button) => button.textContent.trim() === '確定')
       .click();
     await flushPromises();
-    expect(requests).toEqual(['put /shared-posts/post-1']);
+    expect(requests.map((x) => x.request)).toEqual([
+      'put /shared-posts/post-1',
+    ]);
+    expect(requests[0].body.posts[0].companyHomepageUrl).toBe('example.com');
     expect(showError).toHaveBeenCalledWith(
       `会社ホームページURL:${invalidUrlMessage}`,
     );

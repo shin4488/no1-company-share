@@ -134,11 +134,7 @@ export class SharedPostServiceImpl implements SharedPostService {
             },
           );
 
-          return {
-            key: post.key,
-            id: responseItem.id,
-            updatedAt: responseItem.updatedAt,
-          };
+          return { key: post.key, ...responseItem };
         }),
       );
     });
@@ -192,10 +188,7 @@ export class SharedPostServiceImpl implements SharedPostService {
             },
           );
 
-          return {
-            id: responseItem.id,
-            updatedAt: responseItem.updatedAt,
-          };
+          return responseItem;
         }),
       );
     });
