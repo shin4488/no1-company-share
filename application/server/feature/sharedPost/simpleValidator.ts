@@ -69,13 +69,18 @@ const sharedPostSaveBaseSimpleValidators = [
     .withMessage(`No.1区分:${Message.isNumericString}`),
 ];
 
+// 最大は、取得件数上限を省略したときに取得する件数と同じ
+const postListLimitRange = { min: 1, max: 100 };
+
 export const sharedPostGetSimpleValidators = [
   // 取得件数上限は非必須のため、空時はチェックに引っかからないようにする
   // 他のクエリパラメータも同様
   query('limit')
     .if((value?: string | null) => StringUtil.isNotEmpty(value))
-    .isNumeric()
-    .withMessage(`取得件数上限:${Message.isNumericString}`),
+    .isInt(postListLimitRange)
+    .withMessage(
+      `取得件数上限:${Message.intRange(postListLimitRange.min, postListLimitRange.max)}`,
+    ),
   query('baseDateTime')
     .if((value?: string | null) => StringUtil.isNotEmpty(value))
     .isISO8601()

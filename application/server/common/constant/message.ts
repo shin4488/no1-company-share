@@ -12,4 +12,8 @@ export class Message {
   static equalLength(length: number): string {
     return `${length}文字で入力してください。`;
   }
+
+  static intRange(min: number, max: number): string {
+    return `${min}以上${max}以下の整数を入力してください。`;
+  }
 }
