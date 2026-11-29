@@ -459,7 +459,7 @@ let count = 0;
     assert.deepEqual(companyIn(updated), registered);
     assert.deepEqual(await companyOf(sharedCompanies[0]), registered);
   }
-  assert.ok(!fetchedWebsites.includes(laterUrl));
+  assert.ok(fetchedWebsites.every((pageUri) => pageUri !== laterUrl));
   assert.deepEqual(
     (await call('GET', '/shared-posts/?limit=20')).posts
       .filter((post) => post.companyNumber === sharedCompanies[0])
