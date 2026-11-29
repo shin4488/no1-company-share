@@ -45,10 +45,18 @@ appContainer.rebind(types.ExternalCompanyLogic).toConstantValue({
       })),
     }),
 });
+// Posting returns an image under the company website instead of fetching the website.
+const fetchedWebsites = [];
+appContainer.rebind(types.OpenGraphLogic).toConstantValue({
+  getOpenGraph: (pageUri) => {
+    fetchedWebsites.push(pageUri);
+    return Promise.resolve({ image: pageUri ? `${pageUri}og.png` : '' });
+  },
+});
 const { initializeApp } = require('firebase-admin/app');
 const { getAuth } = require('firebase-admin/auth');
 initializeApp({ projectId: 'demo-local-write-test' });
-// Only identity verification and gBizINFO are replaced; routes, DI, validation, services and SQL are real.
+// Only identity verification, gBizINFO and the website fetch are replaced; routes, DI, validation, services and SQL are real.
 // fixture-unregistered is a valid identity without a user_master row.
 getAuth().verifyIdToken = (token) => {
   if (
@@ -388,8 +396,139 @@ let count = 0;
     ).rows[0].n,
     0,
   );
+  // Every post about a company shows the company's name, website and image,
+  // so a later post or update must not change what is already registered.
+  const sharedCompanies = ['9000000000006', '9000000000007', '9000000000008'];
+  // Remove what an earlier run left so that these companies start unregistered.
+  await db.query('DELETE FROM shared_post WHERE company_number = ANY($1)', [
+    sharedCompanies,
+  ]);
+  await db.query('DELETE FROM company_master WHERE company_number = ANY($1)', [
+    sharedCompanies,
+  ]);
+  const companyOf = async (companyNumber) =>
+    (
+      await db.query(
+        'SELECT company_japanese_name AS name, homepage_url AS url, image_url AS image FROM company_master WHERE company_number=$1',
+        [companyNumber],
+      )
+    ).rows[0];
+  const postAbout = (companyNumber, companyName, companyHomepageUrl) => ({
+    ...seed,
+    companyNumber,
+    companyName,
+    companyHomepageUrl,
+  });
+  const firstUrl = 'https://first.example/';
+  const laterUrl = 'https://later.example/';
+  const firstPost = postAbout(sharedCompanies[0], 'First name', firstUrl);
+  const laterPost = postAbout(sharedCompanies[0], 'Later name', laterUrl);
+  const registered = {
+    name: 'First name',
+    url: firstUrl,
+    image: `${firstUrl}og.png`,
+  };
+  await call('POST', '/shared-posts/', { posts: [firstPost] });
+  assert.deepEqual(await companyOf(sharedCompanies[0]), registered);
+  const laterId = (
+    await call(
+      'POST',
+      '/shared-posts/',
+      { posts: [laterPost] },
+      'fixture-other',
+    )
+  ).posts[0].id;
+  assert.deepEqual(await companyOf(sharedCompanies[0]), registered);
+  for (const companyHomepageUrl of [laterUrl, '']) {
+    await call(
+      'PUT',
+      '/shared-posts/' + laterId,
+      { posts: [{ ...laterPost, id: laterId, companyHomepageUrl }] },
+      'fixture-other',
+    );
+    assert.deepEqual(await companyOf(sharedCompanies[0]), registered);
+  }
+  assert.ok(!fetchedWebsites.includes(laterUrl));
+  assert.deepEqual(
+    (await call('GET', '/shared-posts/?limit=20')).posts
+      .filter((post) => post.companyNumber === sharedCompanies[0])
+      .map((post) => [
+        post.postingUserId,
+        post.companyName,
+        post.companyHomepageUrl,
+        post.companyImageUrl,
+      ])
+      .sort(),
+    ['fixture-other', 'fixture-owner'].map((user) => [
+      user,
+      ...Object.values(registered),
+    ]),
+  );
+  // Only a company registered without a website takes the website and image of a later post. Its name stays.
+  await call('POST', '/shared-posts/', {
+    posts: [postAbout(sharedCompanies[1], 'First name', '')],
+  });
+  assert.deepEqual(await companyOf(sharedCompanies[1]), {
+    name: 'First name',
+    url: '',
+    image: '',
+  });
+  const filled = {
+    name: 'First name',
+    url: laterUrl,
+    image: `${laterUrl}og.png`,
+  };
+  const fillingPost = postAbout(sharedCompanies[1], 'Later name', laterUrl);
+  const fillingId = (
+    await call(
+      'POST',
+      '/shared-posts/',
+      { posts: [fillingPost] },
+      'fixture-other',
+    )
+  ).posts[0].id;
+  assert.deepEqual(await companyOf(sharedCompanies[1]), filled);
+  await call(
+    'PUT',
+    '/shared-posts/' + fillingId,
+    {
+      posts: [{ ...fillingPost, id: fillingId, companyHomepageUrl: firstUrl }],
+    },
+    'fixture-other',
+  );
+  assert.deepEqual(await companyOf(sharedCompanies[1]), filled);
+  // Simultaneous first posts about an unregistered company both succeed,
+  // and the company keeps the name, website and image of one of them.
+  const racingCompanies = [
+    ['fixture-owner', 'Owner name', 'https://owner.example/'],
+    ['fixture-other', 'Other name', 'https://other.example/'],
+  ];
+  const firstPosts = await Promise.all(
+    racingCompanies.map(([identity, name, website]) =>
+      send(
+        'POST',
+        '/shared-posts/',
+        { posts: [postAbout(sharedCompanies[2], name, website)] },
+        identity,
+      ),
+    ),
+  );
+  assert.deepEqual(
+    firstPosts.map((x) => x.status),
+    [200, 200],
+  );
+  const racedCompany = await companyOf(sharedCompanies[2]);
+  assert.ok(
+    racingCompanies.some(
+      ([, name, website]) =>
+        racedCompany.name === name &&
+        racedCompany.url === website &&
+        racedCompany.image === `${website}og.png`,
+    ),
+    JSON.stringify(racedCompany),
+  );
   process.stdout.write(
-    `PASS: ${count} real API calls, persisted writes, ownership checks, same-company posts, simultaneous posts, validation and rollback\n`,
+    `PASS: ${count} real API calls, persisted writes, ownership checks, same-company posts, simultaneous posts, shared company details, validation and rollback\n`,
   );
 })()
   .catch((error) => {
