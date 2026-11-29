@@ -107,6 +107,9 @@ export class SharedPostSaveLogicImpl implements SharedPostSaveLogic {
     return {
       id: createdPost.id,
       updatedAt: createdPost.updatedAt.toISOString(),
+      companyName: StringUtil.ifEmpty(company.companyJapaneseName),
+      companyHomepageUrl: StringUtil.ifEmpty(company.homepageUrl),
+      companyImageUrl: StringUtil.ifEmpty(company.imageUrl),
     };
   }
 

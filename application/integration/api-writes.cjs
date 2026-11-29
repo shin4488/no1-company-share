@@ -33,7 +33,7 @@ appContainer.rebind(types.LogHandler).toConstantValue({
   error() {},
   getAccessLoggerMiddleware: () => (_req, _res, next) => next(),
 });
-// The company search returns these two companies instead of calling gBizINFO.
+// The company search returns these companies instead of calling gBizINFO. A check may add more.
 const companies = ['9000000000001', '9000000000002'];
 appContainer.rebind(types.ExternalCompanyLogic).toConstantValue({
   getExternalCompany: () =>
@@ -428,24 +428,35 @@ let count = 0;
     url: firstUrl,
     image: `${firstUrl}og.png`,
   };
-  await call('POST', '/shared-posts/', { posts: [firstPost] });
+  // Saving a post answers with the company as it is registered after the save,
+  // which is what the post list shows, not with what the request sent.
+  const companyIn = (saved) => ({
+    name: saved.posts[0].companyName,
+    url: saved.posts[0].companyHomepageUrl,
+    image: saved.posts[0].companyImageUrl,
+  });
+  assert.deepEqual(
+    companyIn(await call('POST', '/shared-posts/', { posts: [firstPost] })),
+    registered,
+  );
   assert.deepEqual(await companyOf(sharedCompanies[0]), registered);
-  const laterId = (
-    await call(
-      'POST',
-      '/shared-posts/',
-      { posts: [laterPost] },
-      'fixture-other',
-    )
-  ).posts[0].id;
+  const laterCreated = await call(
+    'POST',
+    '/shared-posts/',
+    { posts: [laterPost] },
+    'fixture-other',
+  );
+  const laterId = laterCreated.posts[0].id;
+  assert.deepEqual(companyIn(laterCreated), registered);
   assert.deepEqual(await companyOf(sharedCompanies[0]), registered);
   for (const companyHomepageUrl of [laterUrl, '']) {
-    await call(
+    const updated = await call(
       'PUT',
       '/shared-posts/' + laterId,
       { posts: [{ ...laterPost, id: laterId, companyHomepageUrl }] },
       'fixture-other',
     );
+    assert.deepEqual(companyIn(updated), registered);
     assert.deepEqual(await companyOf(sharedCompanies[0]), registered);
   }
   assert.ok(!fetchedWebsites.includes(laterUrl));
@@ -465,30 +476,55 @@ let count = 0;
     ]),
   );
   // Only a company registered without a website takes the website and image of a later post. Its name stays.
-  await call('POST', '/shared-posts/', {
-    posts: [postAbout(sharedCompanies[1], 'First name', '')],
-  });
-  assert.deepEqual(await companyOf(sharedCompanies[1]), {
-    name: 'First name',
-    url: '',
-    image: '',
-  });
+  const withoutWebsite = { name: 'First name', url: '', image: '' };
+  assert.deepEqual(
+    companyIn(
+      await call('POST', '/shared-posts/', {
+        posts: [postAbout(sharedCompanies[1], 'First name', '')],
+      }),
+    ),
+    withoutWebsite,
+  );
+  assert.deepEqual(await companyOf(sharedCompanies[1]), withoutWebsite);
+  // The company search tells which companies already have a registered website, and its image.
+  const neverRegistered = '9000000000009';
+  companies.push(...sharedCompanies.slice(0, 2), neverRegistered);
+  const registeredWebsites = async () =>
+    (
+      await call('GET', '/companies/?companyName=', undefined, 'invalid')
+    ).companies
+      .filter((company) => companies.slice(2).includes(company.number))
+      .map((company) => [
+        company.number,
+        company.homepageUrl,
+        company.imageUrl,
+      ]);
+  assert.deepEqual(await registeredWebsites(), [
+    [sharedCompanies[0], firstUrl, `${firstUrl}og.png`],
+    [sharedCompanies[1], '', ''],
+    [neverRegistered, '', ''],
+  ]);
   const filled = {
     name: 'First name',
     url: laterUrl,
     image: `${laterUrl}og.png`,
   };
   const fillingPost = postAbout(sharedCompanies[1], 'Later name', laterUrl);
-  const fillingId = (
-    await call(
-      'POST',
-      '/shared-posts/',
-      { posts: [fillingPost] },
-      'fixture-other',
-    )
-  ).posts[0].id;
+  const fillingCreated = await call(
+    'POST',
+    '/shared-posts/',
+    { posts: [fillingPost] },
+    'fixture-other',
+  );
+  const fillingId = fillingCreated.posts[0].id;
+  assert.deepEqual(companyIn(fillingCreated), filled);
   assert.deepEqual(await companyOf(sharedCompanies[1]), filled);
-  await call(
+  assert.deepEqual((await registeredWebsites())[1], [
+    sharedCompanies[1],
+    laterUrl,
+    `${laterUrl}og.png`,
+  ]);
+  const fillingUpdated = await call(
     'PUT',
     '/shared-posts/' + fillingId,
     {
@@ -496,6 +532,7 @@ let count = 0;
     },
     'fixture-other',
   );
+  assert.deepEqual(companyIn(fillingUpdated), filled);
   assert.deepEqual(await companyOf(sharedCompanies[1]), filled);
   // Simultaneous first posts about an unregistered company both succeed,
   // and the company keeps the name, website and image of one of them.
@@ -518,6 +555,9 @@ let count = 0;
     [200, 200],
   );
   const racedCompany = await companyOf(sharedCompanies[2]);
+  for (const firstPost of firstPosts) {
+    assert.deepEqual(companyIn(firstPost.data), racedCompany);
+  }
   assert.ok(
     racingCompanies.some(
       ([, name, website]) =>

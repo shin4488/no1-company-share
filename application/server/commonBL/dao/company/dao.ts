@@ -13,6 +13,14 @@ export class CompanyMasterDaoImpl implements CompanyMasterDao {
     return await CompanyMaster.findByPk(companyNumber);
   }
 
+  public async findCompanies(
+    companyNumbers: string[],
+  ): Promise<CompanyMaster[]> {
+    return await CompanyMaster.findAll({
+      where: { companyNumber: companyNumbers },
+    });
+  }
+
   public async createCompanyIfAbsent(
     company: CompanyMasterModelAttribute,
     transaction: Transaction,

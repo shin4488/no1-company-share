@@ -16,7 +16,8 @@ export interface SharedPostSaveLogic {
   ): Promise<string>;
 
   /**
-   * 会社が未登録なら入力の内容で登録する。登録済みなら会社名・ホームページURLを変えず、ホームページURLが登録されていないときだけ、入力のURLと画像を登録する。続けて、投稿と投稿詳細を保存する
+   * 会社が未登録なら入力の内容で登録する。登録済みなら会社名・ホームページURLを変えず、ホームページURLが登録されていないときだけ、入力のURLと画像を登録する。続けて、投稿と投稿詳細を保存する。
+   * 結果には、保存後に登録されている会社の情報を含める
    */
   createModels(
     parameter: SharedPostSaveParameter,

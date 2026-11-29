@@ -23,25 +23,85 @@ const postsOf = (posts) => ({
 });
 const postedByA = [{ userId: 'user-a', companyNumber: '1000000000001' }];
 
+// 実際のDAOと同じく、指定した法人番号のうち登録されている会社だけを返す
+const companyMasterOf = (companies) => ({
+  findCompanies: (companyNumbers) =>
+    Promise.resolve(
+      companies.filter((x) => companyNumbers.includes(x.companyNumber)),
+    ),
+});
+
 describe('会社検索', () => {
-  const searchAs = async (userId, dao) => {
-    const externalCompanyLogic = {
-      getExternalCompany: () =>
-        Promise.resolve({
-          companies: [
-            { companyNumber: '1000000000001', japaneseName: '株式会社Ａ' },
-            { companyNumber: '1000000000002', japaneseName: '株式会社Ｂ' },
-          ],
-        }),
-    };
+  const companyA = {
+    companyNumber: '1000000000001',
+    japaneseName: '株式会社Ａ',
+  };
+  const companyB = {
+    companyNumber: '1000000000002',
+    japaneseName: '株式会社Ｂ',
+  };
+  const companyC = {
+    companyNumber: '1000000000003',
+    japaneseName: '株式会社Ｃ',
+  };
+  // 外部の会社検索が返した会社を、会社マスタと自分の投稿に照らして返す
+  const search = async (
+    userId,
+    dao,
+    found = [companyA, companyB],
+    companyMaster = companyMasterOf([]),
+  ) => {
     const service = new CompanyServiceImpl(
-      new CompanyLogicImpl(dao),
-      externalCompanyLogic,
+      new CompanyLogicImpl(dao, companyMaster),
+      { getExternalCompany: () => Promise.resolve({ companies: found }) },
       {},
     );
     const response = await service.getCompanies({ companyName: '', userId });
-    return response.companies.map((x) => [x.number, x.isPostedByLoginUser]);
+    return response.companies;
   };
+  const searchAs = async (userId, dao) =>
+    (await search(userId, dao)).map((x) => [x.number, x.isPostedByLoginUser]);
+
+  test('登録済みの会社のホームページURLと画像を返し、登録されていない会社・URLでは空文字を返す', async () => {
+    const companyMaster = companyMasterOf([
+      {
+        companyNumber: '1000000000001',
+        companyJapaneseName: '登録した会社名',
+        homepageUrl: 'https://a.example.com/',
+        imageUrl: 'https://a.example.com/og.png',
+      },
+      {
+        companyNumber: '1000000000002',
+        companyJapaneseName: '株式会社Ｂ',
+        homepageUrl: null,
+        imageUrl: null,
+      },
+    ]);
+    const found = [companyA, companyB, companyC];
+    expect(await search('', postsOf([]), found, companyMaster)).toEqual([
+      {
+        number: '1000000000001',
+        name: '株式会社Ａ',
+        homepageUrl: 'https://a.example.com/',
+        imageUrl: 'https://a.example.com/og.png',
+        isPostedByLoginUser: false,
+      },
+      {
+        number: '1000000000002',
+        name: '株式会社Ｂ',
+        homepageUrl: '',
+        imageUrl: '',
+        isPostedByLoginUser: false,
+      },
+      {
+        number: '1000000000003',
+        name: '株式会社Ｃ',
+        homepageUrl: '',
+        imageUrl: '',
+        isPostedByLoginUser: false,
+      },
+    ]);
+  });
 
   test('自分の投稿がある企業だけを投稿済みにする', async () => {
     const dao = postsOf(postedByA);

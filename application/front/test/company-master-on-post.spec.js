@@ -99,6 +99,16 @@ const registeredWith = (homepageUrl, imageUrl) => ({
   homepageUrl,
   imageUrl,
 });
+// 応答が返す会社の情報を、会社マスタの項目名で表す
+const companyIn = (response) => {
+  const { companyName, companyHomepageUrl, companyImageUrl } =
+    response.posts[0];
+  return {
+    companyJapaneseName: companyName,
+    homepageUrl: companyHomepageUrl,
+    imageUrl: companyImageUrl,
+  };
+};
 
 describe.each([
   [
@@ -119,52 +129,69 @@ describe.each([
     ['別のURL', laterUrl],
     ['空のURL', ''],
   ])(
-    'ホームページURLが登録済みの会社は、後から%sを入力しても、会社名・URL・画像を変えず、外部サイトへ要求しない',
+    'ホームページURLが登録済みの会社は、後から%sを入力しても、会社名・URL・画像を変えず、外部サイトへ要求しない。応答では登録済みの内容を返す',
     async (_, inputUrl) => {
       const companyMaster = companyMasterOf([
         registeredWith(firstUrl, imageOf(firstUrl)),
       ]);
-      await save(serviceWith(companyMaster), post('後からの会社名', inputUrl));
-      expect(companyMaster.stored()).toEqual({
+      const response = await save(
+        serviceWith(companyMaster),
+        post('後からの会社名', inputUrl),
+      );
+      const registered = {
         companyJapaneseName: '最初の会社名',
         homepageUrl: firstUrl,
         imageUrl: imageOf(firstUrl),
-      });
+      };
+      expect(companyMaster.stored()).toEqual(registered);
+      expect(companyIn(response)).toEqual(registered);
       expect(axios.get).not.toHaveBeenCalled();
     },
   );
 
-  test('ホームページURLが登録されていない会社は、会社名を変えず、入力されたURLとその画像だけを登録する', async () => {
+  test('ホームページURLが登録されていない会社は、会社名を変えず、入力されたURLとその画像だけを登録し、応答でその内容を返す', async () => {
     const companyMaster = companyMasterOf([registeredWith('', '')]);
-    await save(serviceWith(companyMaster), post('後からの会社名', laterUrl));
-    expect(companyMaster.stored()).toEqual({
+    const response = await save(
+      serviceWith(companyMaster),
+      post('後からの会社名', laterUrl),
+    );
+    const filled = {
       companyJapaneseName: '最初の会社名',
       homepageUrl: laterUrl,
       imageUrl: imageOf(laterUrl),
-    });
+    };
+    expect(companyMaster.stored()).toEqual(filled);
+    expect(companyIn(response)).toEqual(filled);
   });
 
-  test('ホームページURLが登録されていない会社に、URLを入力せずに保存しても、登録内容を変えない', async () => {
+  test('ホームページURLが登録されていない会社に、URLを入力せずに保存しても、登録内容を変えず、応答で登録済みの内容を返す', async () => {
     const companyMaster = companyMasterOf([registeredWith('', '')]);
-    await save(serviceWith(companyMaster), post('後からの会社名', ''));
-    expect(companyMaster.stored()).toEqual({
+    const response = await save(
+      serviceWith(companyMaster),
+      post('後からの会社名', ''),
+    );
+    const registered = {
       companyJapaneseName: '最初の会社名',
       homepageUrl: '',
       imageUrl: '',
-    });
+    };
+    expect(companyMaster.stored()).toEqual(registered);
+    expect(companyIn(response)).toEqual(registered);
     expect(axios.get).not.toHaveBeenCalled();
   });
 });
 
-test('未登録の会社への投稿は、入力された会社名・URLとその画像で会社を登録する', async () => {
+test('未登録の会社への投稿は、入力された会社名・URLとその画像で会社を登録し、応答でその内容を返す', async () => {
   const companyMaster = companyMasterOf([]);
-  await serviceWith(companyMaster).insertSharedPosts({
+  const response = await serviceWith(companyMaster).insertSharedPosts({
     userId: 'user-a',
     posts: [post('最初の会社名', firstUrl)],
   });
-  expect(companyMaster.stored()).toEqual({
+  const created = {
     companyJapaneseName: '最初の会社名',
     homepageUrl: firstUrl,
     imageUrl: imageOf(firstUrl),
-  });
+  };
+  expect(companyMaster.stored()).toEqual(created);
+  expect(companyIn(response)).toEqual(created);
 });
