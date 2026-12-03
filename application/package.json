@@ -43,7 +43,7 @@
     "sequelize": "^6.19.0",
     "vue": "3.5.45",
     "vuetify": "4.3.4",
-    "vuetify-nuxt-module": "1.0.0-rc.6"
+    "vuetify-nuxt-module": "1.0.0-rc.7"
   },
   "devDependencies": {
     "@nuxt/eslint-config": "1.17.0",
