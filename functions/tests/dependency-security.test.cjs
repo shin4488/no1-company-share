@@ -176,13 +176,9 @@ test("Firebase CLI no longer bundles universal-analytics and its old uuid", () =
   });
 });
 
-test("CLI Gaxios UUID generation supports v4 and rejects short v5 output buffers", () => {
-  const uuid = createRequire(fromCli.resolve("gaxios"))("uuid");
-  assert.equal(uuid.version(uuid.v4()), 4);
-  assert.throws(
-    () => uuid.v5("company", uuid.v5.DNS, new Uint8Array(8)),
-    RangeError
-  );
+test("Firebase CLI Gaxios no longer bundles the old uuid", () => {
+  const fromGaxios = createRequire(fromCli.resolve("gaxios"));
+  assert.throws(() => fromGaxios.resolve("uuid"), { code: "MODULE_NOT_FOUND" });
 });
 
 test("PubSub publishes and reports RPC failures with the updated telemetry core", async (t) => {
