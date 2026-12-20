@@ -31,7 +31,7 @@
     "h3": "1.15.11",
     "inversify": "8.3.1",
     "ipaddr.js": "2.5.0",
-    "jsdom": "31.2.0",
+    "jsdom": "31.3.0",
     "lodash.clonedeep": "^4.5.0",
     "log4js": "^6.4.5",
     "module-alias": "^2.3.5",
@@ -42,7 +42,7 @@
     "reflect-metadata": "0.2.2",
     "sequelize": "^6.19.0",
     "vue": "3.5.47",
-    "vuetify": "4.3.6",
+    "vuetify": "4.4.0",
     "vuetify-nuxt-module": "1.0.0-rc.8"
   },
   "devDependencies": {
