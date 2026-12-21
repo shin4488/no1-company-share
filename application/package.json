@@ -42,7 +42,7 @@
     "reflect-metadata": "0.2.2",
     "sequelize": "^6.19.0",
     "vue": "3.5.47",
-    "vuetify": "4.3.6",
+    "vuetify": "4.4.0",
     "vuetify-nuxt-module": "1.0.0-rc.8"
   },
   "devDependencies": {
