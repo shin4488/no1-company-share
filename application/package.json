@@ -19,15 +19,15 @@
   },
   "dependencies": {
     "@mdi/font": "7.4.47",
-    "@pinia/nuxt": "1.0.3",
+    "@pinia/nuxt": "1.0.4",
     "@vite-pwa/nuxt": "2.0.5",
     "@vite-pwa/workbox-swkit": "8.0.15",
     "axios": "1.22.0",
     "express": "5.3.0",
     "express-rate-limit": "8.7.6",
     "express-validator": "7.3.2",
-    "firebase": "13.5.0",
-    "firebase-admin": "14.6.0",
+    "firebase": "13.5.1",
+    "firebase-admin": "14.7.0",
     "h3": "1.15.11",
     "inversify": "8.3.1",
     "ipaddr.js": "2.5.0",
@@ -38,11 +38,11 @@
     "nuxt": "4.7.1",
     "pg": "^8.23.1",
     "pg-hstore": "^2.3.4",
-    "pinia": "4.1.0",
+    "pinia": "4.1.1",
     "reflect-metadata": "0.2.2",
     "sequelize": "^6.19.0",
     "vue": "3.5.47",
-    "vuetify": "4.4.0",
+    "vuetify": "4.4.1",
     "vuetify-nuxt-module": "1.0.0-rc.8"
   },
   "devDependencies": {
@@ -63,7 +63,7 @@
     "sass-embedded": "^1.109.0",
     "typescript": "npm:@typescript/typescript6@6.0.2",
     "vitest": "5.1.2",
-    "vue-tsc": "3.4.1"
+    "vue-tsc": "3.4.3"
   },
   "engines": {
     "node": "24.x"
