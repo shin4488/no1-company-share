@@ -735,12 +735,12 @@
     idb "7.1.1"
     tslib "^2.1.0"
 
-"@firebase/auth-compat@0.6.17":
-  version "0.6.17"
-  resolved "https://registry.yarnpkg.com/@firebase/auth-compat/-/auth-compat-0.6.17.tgz#125b961599d28f138c1f1ba3d8e6e401193666d3"
-  integrity sha512-0fxZi+smUYFdjPwl4dX0x7HfASMhClYJGZ6H3lzArmtGk0eUCUDJJDMAI8UREd+5rbXPX1bdOW6bKm+/CdLYGA==
+"@firebase/auth-compat@0.6.18":
+  version "0.6.18"
+  resolved "https://registry.yarnpkg.com/@firebase/auth-compat/-/auth-compat-0.6.18.tgz#808970ecf8a178b949386424b2ec9acba5da369d"
+  integrity sha512-kXdcLhV6eIWfSlqtN9TnaBpJjlCVdrXIo9zqwcvO0CBm95c8JFvKvIrQsqQNCdV5oJ2Rs9zSgp4aoZ/M5js7dA==
   dependencies:
-    "@firebase/auth" "1.13.12"
+    "@firebase/auth" "1.13.13"
     "@firebase/auth-types" "0.13.2"
     "@firebase/component" "0.7.6"
     "@firebase/util" "1.15.4"
@@ -756,10 +756,10 @@
   resolved "https://registry.yarnpkg.com/@firebase/auth-types/-/auth-types-0.13.2.tgz#9dbf431cf1dd0302da36592e8c744b878101ad02"
   integrity sha512-OU+miuoSxIWYN7GT291d2ylVJBL3k/OePo7/JDSoQtkFQoEiGBc4AHuMjj/seqFIsHrqnjrAfRCk4pfufoJolQ==
 
-"@firebase/auth@1.13.12":
-  version "1.13.12"
-  resolved "https://registry.yarnpkg.com/@firebase/auth/-/auth-1.13.12.tgz#42f8c7183a156817aac2a6fc9ea1f7e2999362bd"
-  integrity sha512-2s7LplM5LShicsE1F1YanJoZnFO5uAtFeIdbKOl16RdCOS1QQFmSUKVtY1m5y9eKhxiLY/YKAZ7BJJg0VLEYsQ==
+"@firebase/auth@1.13.13":
+  version "1.13.13"
+  resolved "https://registry.yarnpkg.com/@firebase/auth/-/auth-1.13.13.tgz#62b6e963ed46796d205811f03a551580f1887386"
+  integrity sha512-KVNtiRybyOrNoIaYAvp68brQd3JXx2mjxm8ujXmkSF0jJdrGuEe06ftaXxo1/hmRGFzWn6+rwzW3GA4fdqpyvA==
   dependencies:
     "@firebase/component" "0.7.6"
     "@firebase/logger" "0.5.2"
@@ -809,13 +809,13 @@
     "@firebase/util" "1.15.4"
     tslib "^2.1.0"
 
-"@firebase/database-compat@2.1.9", "@firebase/database-compat@^2.1.4":
-  version "2.1.9"
-  resolved "https://registry.yarnpkg.com/@firebase/database-compat/-/database-compat-2.1.9.tgz#3c7ff018bf0fcacc4841d6f35e2ebb5f2c1f0918"
-  integrity sha512-BMLyRFVS0lqMEQm4fvH5sPzD7QvmrRfp/QoK0+V6mw75HG5JXA4PMpTmeOn0V2TKFiv1nVNU5IO6MJPU86Ph+A==
+"@firebase/database-compat@2.1.10", "@firebase/database-compat@^2.1.4":
+  version "2.1.10"
+  resolved "https://registry.yarnpkg.com/@firebase/database-compat/-/database-compat-2.1.10.tgz#d6c7fe5e65f75f47f244ac904821fca84ac9be86"
+  integrity sha512-476n1EijdCWGWeOCL6ST8zc/QWStrvdQfe22/0Gj4wp0yZuF+V145H312GSKis70DmrYfX81palekBxRGRTNpQ==
   dependencies:
     "@firebase/component" "0.7.6"
-    "@firebase/database" "1.1.7"
+    "@firebase/database" "1.1.8"
     "@firebase/database-types" "1.0.23"
     "@firebase/logger" "0.5.2"
     "@firebase/util" "1.15.4"
@@ -829,10 +829,10 @@
     "@firebase/app-types" "0.9.6"
     "@firebase/util" "1.15.4"
 
-"@firebase/database@1.1.7":
-  version "1.1.7"
-  resolved "https://registry.yarnpkg.com/@firebase/database/-/database-1.1.7.tgz#137ae2ba8e45abd5ead8aea4aa3ca9e3ee2b5b93"
-  integrity sha512-5NDqCxRUxh39hsL90+vqI3vJJWQtV/jrkoulaKybvuh9Hc91RMMUyZ1EWaHH6oSGOSoXTj4BK3AzbiRevheTeA==
+"@firebase/database@1.1.8":
+  version "1.1.8"
+  resolved "https://registry.yarnpkg.com/@firebase/database/-/database-1.1.8.tgz#4ccb8707c14f504a9db072402475cf530a90cf06"
+  integrity sha512-6MEWk+UNPiF0yVdC4dIfX3Hrr3zc6KXUBzAFED6sZMPD6NsmJfs/+fishQoJ6Uc6CGqVSgrl2rm/kVfx12jthg==
   dependencies:
     "@firebase/app-check-interop-types" "0.3.6"
     "@firebase/auth-interop-types" "0.2.6"
@@ -1415,7 +1415,7 @@
     "@typescript-eslint/types" "^8.66.0"
     "@typescript-eslint/utils" "^8.66.0"
 
-"@nuxt/kit@4.7.1", "@nuxt/kit@^4.5.2", "@nuxt/kit@^4.6.0", "@nuxt/kit@^4.6.4", "@nuxt/kit@^4.7.0":
+"@nuxt/kit@4.7.1", "@nuxt/kit@^4.5.2", "@nuxt/kit@^4.6.4", "@nuxt/kit@^4.7.0", "@nuxt/kit@^4.7.1":
   version "4.7.1"
   resolved "https://registry.yarnpkg.com/@nuxt/kit/-/kit-4.7.1.tgz#be9dde239e9750e8004996817b822a22a1003668"
   integrity sha512-Eiph7XezuOxO9aCPAkD0sSYqgRI66EKWcXXmeDg2+fni5xc5lVK6WMtVo1FbVnvzp60hyTwcYBkahqoecTpy6Q==
@@ -1973,12 +1973,12 @@
     tslib "^2.8.1"
     tsyringe "^4.10.0"
 
-"@pinia/nuxt@1.0.3":
-  version "1.0.3"
-  resolved "https://registry.yarnpkg.com/@pinia/nuxt/-/nuxt-1.0.3.tgz#f9d8ac253adb0312d3013975079e0636a92a2def"
-  integrity sha512-riI5CHfiQUNqFJjY+KuopkOtxSiex2CQYEHdQHiZRhS20ebtkiXQXtYbL/ecni3vhOJvW1PyVfPT7j5SzwvpLQ==
+"@pinia/nuxt@1.0.4":
+  version "1.0.4"
+  resolved "https://registry.yarnpkg.com/@pinia/nuxt/-/nuxt-1.0.4.tgz#ea09c0cd263e34f8155a773b435410a150510276"
+  integrity sha512-s5g21TSWLKxHgt51H7cFM0DW0199Oap7dt8c093HaIB9pTFt6IdemF9LJL+apO2hTKeUniV8f/ZnoGdubNsiUQ==
   dependencies:
-    "@nuxt/kit" "^4.6.0"
+    "@nuxt/kit" "^4.7.1"
 
 "@pkgjs/parseargs@^0.11.0":
   version "0.11.0"
@@ -3020,35 +3020,35 @@
   resolved "https://registry.yarnpkg.com/@vitest/spy/-/spy-5.1.2.tgz#8b072c4c9981e180d67ea19edb234cc535362384"
   integrity sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA==
 
-"@volar/language-core@2.4.33":
-  version "2.4.33"
-  resolved "https://registry.yarnpkg.com/@volar/language-core/-/language-core-2.4.33.tgz#cea7e35d5892afe6da34711d31102e1bc1099115"
-  integrity sha512-L9ca3VBXO/2kmch+W9DZScEPbtRgHMG1bI+ok9an6bRrV3faaLZMO6pv+H65VHkO2DGWXeRMu+06kl6TYrm7DA==
+"@volar/language-core@2.4.34":
+  version "2.4.34"
+  resolved "https://registry.yarnpkg.com/@volar/language-core/-/language-core-2.4.34.tgz#e88404a812a205924f66c299c5f43c2dc79e4a33"
+  integrity sha512-Em1hlNRBcOVei+aVKP0YA6XFDxdLItzhfPnGsGKVSqH1ReGzWxhRYbSHkwyFY9fXwU5YVGquVxclkaRnG+Z5Uw==
   dependencies:
-    "@volar/source-map" "2.4.33"
+    "@volar/source-map" "2.4.34"
 
-"@volar/language-service@2.4.33":
-  version "2.4.33"
-  resolved "https://registry.yarnpkg.com/@volar/language-service/-/language-service-2.4.33.tgz#7a00c0f365c81834559ebb8a3c2728c96d99babc"
-  integrity sha512-efPlcF4VtcrPtj7XhhnNSF0eXfdowo2Kw/vLMD9Hn71dQzaWi/hNsLQ9vChZyMV7dK74jnL2jU9vtD/vkDslBw==
+"@volar/language-service@2.4.34":
+  version "2.4.34"
+  resolved "https://registry.yarnpkg.com/@volar/language-service/-/language-service-2.4.34.tgz#720d57a903616c528e0bdf8c36d2c26f18f1a5ff"
+  integrity sha512-Stgf8/XK1LAlb8L/3F3PiSjPGMQDPhazAPK2Wf76NzsKqJYTLd95zLs4c/T22gRgtKEQTe6xCS+FBldMOMaDhw==
   dependencies:
-    "@volar/language-core" "2.4.33"
+    "@volar/language-core" "2.4.34"
     vscode-languageserver-protocol "^3.17.5"
     vscode-languageserver-textdocument "^1.0.11"
     vscode-uri "^3.0.8"
 
-"@volar/source-map@2.4.33":
-  version "2.4.33"
-  resolved "https://registry.yarnpkg.com/@volar/source-map/-/source-map-2.4.33.tgz#0931197a1ee7db7d7966a92f83d6add326a4bbdf"
-  integrity sha512-wyixlrG2LrwZ3SdQSMn5MZV4++j5BjD7Q0gxaHW1I3XBjXfMN5Dvs7vQvaJJu5n6+xFi0ruGyZK5sprlcYzCsw==
+"@volar/source-map@2.4.34":
+  version "2.4.34"
+  resolved "https://registry.yarnpkg.com/@volar/source-map/-/source-map-2.4.34.tgz#74b04edbf85ee6b20394db89a774a3b8c1b87955"
+  integrity sha512-UA2cdY/GcxSBxSHNKKKRRTxnMbjuLUdn0L5PIYEptWX+kJasHxxirnZa61UMuKINH4dWMP7JbdvrBaHehO0ZRw==
 
-"@volar/typescript@2.4.33":
-  version "2.4.33"
-  resolved "https://registry.yarnpkg.com/@volar/typescript/-/typescript-2.4.33.tgz#65955c8957d2e88d9cf3a5e0c8243859cc447d14"
-  integrity sha512-SIcmP2yg3JHT5E+D1CfXVbC1yZM0l+Hg+KJKPg11Otlh8rjVwZbB3jqCY38l9hA/HacFkdt/6txLGfnewC+dNw==
+"@volar/typescript@2.4.34":
+  version "2.4.34"
+  resolved "https://registry.yarnpkg.com/@volar/typescript/-/typescript-2.4.34.tgz#abb8bf07653667b2f4eebc5d2af4e7a8f260d9bb"
+  integrity sha512-Hl+iIEZERRbDT0ijHujUj8Q0D8puGTFACD7zNvcRkMGtLB/Qdm7I9gCUEUsjbQmu8lskHAV20ok9LpLV0Qt9vQ==
   dependencies:
-    "@volar/language-core" "2.4.33"
-    "@volar/language-service" "2.4.33"
+    "@volar/language-core" "2.4.34"
+    "@volar/language-service" "2.4.34"
     path-browserify "^1.0.1"
     vscode-uri "^3.0.8"
 
@@ -3158,12 +3158,12 @@
   resolved "https://registry.yarnpkg.com/@vue/devtools-shared/-/devtools-shared-8.2.1.tgz#26524e9e12fd205bcd5477cf3b5e9a17b876aeac"
   integrity sha512-Fkac7lUdGReh6pVOi3AYPRGe82LQqRmAfThW7RRligOAP0ZA/Z1z9XLHDM9dv34pV2HRc79DK8uKPeG2fLnA/g==
 
-"@vue/language-core@3.4.1":
-  version "3.4.1"
-  resolved "https://registry.yarnpkg.com/@vue/language-core/-/language-core-3.4.1.tgz#712ea2c9906e3f51759e0150094d5d92627debe1"
-  integrity sha512-xY85jN20QD7ixRF0vKxm2LsQrD6zNHkP9uQe056lA1hm8JS92prpABJkeBI7NVm28FqlKv+xtvq6zrTMKsVcqw==
+"@vue/language-core@3.4.3":
+  version "3.4.3"
+  resolved "https://registry.yarnpkg.com/@vue/language-core/-/language-core-3.4.3.tgz#ee5e51af5e664e0338d87f135ec6a414263c6b4c"
+  integrity sha512-XfAZ1vbY5zdarKXVrgIqC8QzYsH6Trj9SH3lqEE/XOKx1YQNop26p5ylk8RatqMEhG1APzRX9luHc3dr3GDzfg==
   dependencies:
-    "@volar/language-core" "2.4.33"
+    "@volar/language-core" "2.4.34"
     "@vue/compiler-dom" "^3.5.0"
     "@vue/shared" "^3.5.0"
     alien-signals "^3.2.1"
@@ -3225,10 +3225,10 @@
   dependencies:
     upath "^2.0.1"
 
-"@vuetify/unplugin-styles@^1.0.0-rc.1":
-  version "1.0.0-rc.1"
-  resolved "https://registry.yarnpkg.com/@vuetify/unplugin-styles/-/unplugin-styles-1.0.0-rc.1.tgz#a01c8b0299e5f06790745fb9f0e10832cdeb3f45"
-  integrity sha512-Oo1+ztrpZXJ1vg/to7+6YaiPKtIKvYc9TiNgPWKN2uEw9I627hsPlCXg0FzmxfzJIQ11eDxows7NMJhaAglehA==
+"@vuetify/unplugin-styles@^1.0.0-rc.2":
+  version "1.0.0-rc.2"
+  resolved "https://registry.yarnpkg.com/@vuetify/unplugin-styles/-/unplugin-styles-1.0.0-rc.2.tgz#912ef4244bf2af4282997da067dad681aeeca3ba"
+  integrity sha512-dlJw4pcEQWxd4WPzumUte+cZ8Ubzgp43KkXiDn6F81JdOGzkfZYE1mztUf6S1HfwEfFX9BOhkdMPjdwYSfhgVw==
   dependencies:
     pathe "^2.0.3"
     semver "^7.7.4"
@@ -4047,11 +4047,6 @@ crossws@^0.4.10:
   version "0.4.12"
   resolved "https://registry.yarnpkg.com/crossws/-/crossws-0.4.12.tgz#3be6300b1e5a06db08e890e72eb1c7f6c809c9af"
   integrity sha512-aypfsr6t0uNvkqaZc6zvBfXzC6pLI0/sIulpkV6RwCVtZqG5ebBzv4weImKK0VNCj91Wl9F5j7p5WU4MNrybng==
-
-cssesc@^3.0.0:
-  version "3.0.0"
-  resolved "https://registry.yarnpkg.com/cssesc/-/cssesc-3.0.0.tgz#37741919903b868565e1c09ea747445cd18983ee"
-  integrity sha512-/Tb/JcjK111nNScGob5MNtsntNM1aCNUDipB/TkwZFhyDrrE47SOx/18wF2bbjgc3ZzCSKW1T5nt5EbFoAz/Vg==
 
 cssnano@^9.9.0:
   version "9.9.0"
@@ -4923,10 +4918,10 @@ find-up@^5.0.0:
     locate-path "^6.0.0"
     path-exists "^4.0.0"
 
-firebase-admin@14.6.0:
-  version "14.6.0"
-  resolved "https://registry.yarnpkg.com/firebase-admin/-/firebase-admin-14.6.0.tgz#ea06aad00967d9144ffb95bc920a8ecaa2219d8f"
-  integrity sha512-ebV0K7ElEqfFzFylxLKOmWSW+a6uf/pw2nFApMn0rBt3UepC2sQ+HK+WDkkHk78kW8p2gdTa8DtEWSNgHMGebQ==
+firebase-admin@14.7.0:
+  version "14.7.0"
+  resolved "https://registry.yarnpkg.com/firebase-admin/-/firebase-admin-14.7.0.tgz#4808e2ccfeb7dad38ed1c89223b9938d60f63d56"
+  integrity sha512-DRBwkLPCNl+mTzRH+GDnifFbFCC55qK/zI3du+ysjRjxahGPFTokHUcsCk47yxwBct4H85WdF9DaNQMqYn75LQ==
   dependencies:
     "@fastify/busboy" "^3.0.0"
     "@firebase/database-compat" "^2.1.4"
@@ -4939,10 +4934,10 @@ firebase-admin@14.6.0:
     "@google-cloud/firestore" "^9.1.0"
     "@google-cloud/storage" "^8.4.0"
 
-firebase@13.5.0:
-  version "13.5.0"
-  resolved "https://registry.yarnpkg.com/firebase/-/firebase-13.5.0.tgz#8fcbed8e905898f70096adb94f2b3a0af6240ec7"
-  integrity sha512-9UzXCKt0Gei0zrrU5C0jGx8huEfgtcjGmKezd+a43QgPe0/E3IK4G5r8Pl76CbaurPuPFLV8N1xVK/IX+mPfkg==
+firebase@13.5.1:
+  version "13.5.1"
+  resolved "https://registry.yarnpkg.com/firebase/-/firebase-13.5.1.tgz#afc6cf65ed6c488c9bfc9305a7da8eb26eda760f"
+  integrity sha512-xNH0fYknwGxctmTjY34Zvfhwzup9NqCCZH7G93eGeBmsQ9SRdEtYQ0RtqVzYy+IbCftVbwoREsfnc2Ko3qLRFg==
   dependencies:
     "@firebase/ai" "3.2.0"
     "@firebase/analytics" "0.10.27"
@@ -4952,12 +4947,12 @@ firebase@13.5.0:
     "@firebase/app-check-compat" "0.5.0"
     "@firebase/app-compat" "0.5.24"
     "@firebase/app-types" "0.9.6"
-    "@firebase/auth" "1.13.12"
-    "@firebase/auth-compat" "0.6.17"
+    "@firebase/auth" "1.13.13"
+    "@firebase/auth-compat" "0.6.18"
     "@firebase/crashlytics" "0.2.1"
     "@firebase/data-connect" "0.7.5"
-    "@firebase/database" "1.1.7"
-    "@firebase/database-compat" "2.1.9"
+    "@firebase/database" "1.1.8"
+    "@firebase/database-compat" "2.1.10"
     "@firebase/firestore" "4.21.0"
     "@firebase/firestore-compat" "0.4.19"
     "@firebase/functions" "0.15.0"
@@ -6575,7 +6570,7 @@ normalize-path@^3.0.0:
   resolved "https://registry.yarnpkg.com/normalize-path/-/normalize-path-3.0.0.tgz#0dcd69ff23a1c9b11fd0978316644a0388216a65"
   integrity sha512-6eZs5Ls3WtCisHWp9S2GUy8dqkpGi4BVSz3GaqiE6ezub0512ESztXUwUB6C6IKbQkY2Pnb/mD4WYojCRwcwLA==
 
-nostics@^1.2.0, nostics@^1.4.0:
+nostics@^1.4.0:
   version "1.4.0"
   resolved "https://registry.yarnpkg.com/nostics/-/nostics-1.4.0.tgz#ad4636d6dc70ae98e7b117feaba83bb6ca357d33"
   integrity sha512-WjXHOuNuzY3MPKOoCT2zL1Sa3cS2mOUe4o8F94JvBOH2cGfyNItbQmCb2pNHIxoodd5O+vtmmHq7PoSZVGgCHA==
@@ -6964,12 +6959,12 @@ picomatch@^4.0.2, picomatch@^4.0.3, picomatch@^4.0.4, picomatch@^4.0.5, picomatc
   resolved "https://registry.yarnpkg.com/picomatch/-/picomatch-4.0.7.tgz#6313360034ccb36b3dc61ecbdff78121f90fe21f"
   integrity sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==
 
-pinia@4.1.0:
-  version "4.1.0"
-  resolved "https://registry.yarnpkg.com/pinia/-/pinia-4.1.0.tgz#307b0d75db36375caccd85dd2afc479d1bbf59ec"
-  integrity sha512-+5/HMuVjYQfKlCD5xQ7zfXn1xUzYFEa7pd0DQK5SaMfZCaFRTHlaH/c02N1FoGOdlzSiwf5EOPgJx//1QDw6gw==
+pinia@4.1.1:
+  version "4.1.1"
+  resolved "https://registry.yarnpkg.com/pinia/-/pinia-4.1.1.tgz#8cea171e72917451b2dbad9ec21aba1233d192ba"
+  integrity sha512-ChgJwWN8iY/HDE2RISf+DXwmmjGhi9D6r6H5hcoesQmqoQQO34ufiwUN0kNT6NGM0DlQMlPdVWo+wnbTQG+Z/A==
   dependencies:
-    nostics "^1.2.0"
+    nostics "^1.4.0"
 
 pkg-types@^1.3.1:
   version "1.3.1"
@@ -7014,11 +7009,10 @@ postcss-calc@^11.2.2:
     "@csstools/css-tokenizer" "^4.0.2"
 
 postcss-selector-parser@^7.1.4:
-  version "7.1.6"
-  resolved "https://registry.yarnpkg.com/postcss-selector-parser/-/postcss-selector-parser-7.1.6.tgz#45e970f2d93d4547d6754167ed1132f43012c4bf"
-  integrity sha512-7qASPzhKF2l2KLboRZux8CCTRMdGiV08vWmyKzPz22qZ7ZjQBOeY7rNzNoCLSUiftJ7HUq0GERHmxw/t0dCdMw==
+  version "7.2.1"
+  resolved "https://registry.yarnpkg.com/postcss-selector-parser/-/postcss-selector-parser-7.2.1.tgz#7d53306479cfe1f40117f80aa6331e31667bc845"
+  integrity sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==
   dependencies:
-    cssesc "^3.0.0"
     util-deprecate "^1.0.2"
 
 postcss-value-parser@^4.2.0:
@@ -7544,136 +7538,137 @@ safe-buffer@~5.1.0, safe-buffer@~5.1.1:
   resolved "https://registry.yarnpkg.com/safer-buffer/-/safer-buffer-2.1.2.tgz#44fa161b0187b9549dd84bb91802f9bd8385cd6a"
   integrity sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==
 
-sass-embedded-all-unknown@1.109.0:
-  version "1.109.0"
-  resolved "https://registry.yarnpkg.com/sass-embedded-all-unknown/-/sass-embedded-all-unknown-1.109.0.tgz#acd56270752f537e5a3c790c0057eed5c5f06148"
-  integrity sha512-lpxxGJcMLdWBPDS2nsQnq1fM3SB//hvKfCIz+EvHh9vSOURbGc0QjF3wAlz+/PwcjFG5IaE1agh6bnzToflr3Q==
+sass-embedded-all-unknown@2.1.0:
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/sass-embedded-all-unknown/-/sass-embedded-all-unknown-2.1.0.tgz#4046a5f6da617a54eaf24af46b6d3e7249590de7"
+  integrity sha512-tINVCupwN9CKiCER86NqHYFgf9xIpQMvQ6MkpWtXEzCeCD8A69IFIEw2+dqC7MQoRPptfrfPQKjMto0dnWF0pQ==
   dependencies:
-    sass "1.109.0"
+    sass "2.1.0"
 
-sass-embedded-android-arm64@1.109.0:
-  version "1.109.0"
-  resolved "https://registry.yarnpkg.com/sass-embedded-android-arm64/-/sass-embedded-android-arm64-1.109.0.tgz#3ffdb91b10c6b6eec36cc1a5cceab7a14377ac4d"
-  integrity sha512-HfiWMZsiBtKdrm4z5j/z0zU7Wif7FOJazTnNHDkp/epgi7SthxCnQp/35p0cr002os0y9Ogl534WtGeTJUEGGA==
+sass-embedded-android-arm64@2.1.0:
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/sass-embedded-android-arm64/-/sass-embedded-android-arm64-2.1.0.tgz#fc2af5065e57fa7e62e71e45f650c381322e2e6e"
+  integrity sha512-KOrssV6rNiL1z/jeGz1wrTCLD5h88LBVWVKtB0YqGYEUBqaIpwxXVXrx7nfqvZt9QruC2AaBYWh5nB2sd92YFg==
 
-sass-embedded-android-arm@1.109.0:
-  version "1.109.0"
-  resolved "https://registry.yarnpkg.com/sass-embedded-android-arm/-/sass-embedded-android-arm-1.109.0.tgz#a646a3f44dbdc4e4ff4997977aeac11ab6cbf93f"
-  integrity sha512-JzS6TcnAAtQyeSqs55OZru1rUVdw4PaggkePV5x/cmAmS+ZwkjRLVla9jnDHyvJiIS3uXIMPo9eF0y9vqpQ/cg==
+sass-embedded-android-arm@2.1.0:
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/sass-embedded-android-arm/-/sass-embedded-android-arm-2.1.0.tgz#674ae9d328198b558c9af89bec4cbbd5beb0d755"
+  integrity sha512-+hrf/QfqwIm5Vpxrogr4mD3miuopzqCaoc4sl6KK1S2Gwu2BOr27IOeSelelunT7oS/DWxD8L2cYRzQ0bnkCTA==
 
-sass-embedded-android-riscv64@1.109.0:
-  version "1.109.0"
-  resolved "https://registry.yarnpkg.com/sass-embedded-android-riscv64/-/sass-embedded-android-riscv64-1.109.0.tgz#076b3e3a3287741a20bd6b6c84fcce8537b959bd"
-  integrity sha512-znpibmiYhnJpVFUu5OWnsLVaY8UhL9apDpVa9MhtBHPYO1uSAHUj2kdySWfM9vSo/VQIfgppsB+RvI+BU+H/Vw==
+sass-embedded-android-riscv64@2.1.0:
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/sass-embedded-android-riscv64/-/sass-embedded-android-riscv64-2.1.0.tgz#eb068c5d7e61a43bd102c46b5e8cdf846e9e1956"
+  integrity sha512-d1lWFuYe/Uh9/wRzMfjNhbYW1bi3zYY/GTehdg5TEAsNN5G+Y71dNBydeTHpEzBFbmcGw57hoR0avEXnIQsv5g==
 
-sass-embedded-android-x64@1.109.0:
-  version "1.109.0"
-  resolved "https://registry.yarnpkg.com/sass-embedded-android-x64/-/sass-embedded-android-x64-1.109.0.tgz#d91d532843b8e74759105b27d9a7d9adc3ad09cd"
-  integrity sha512-y04myEujNiid/UtTqKlJzKYtoc3Q1gsxn5qj9zmKwyEZahn9wYxvw/buvBAmZ84NL72aT4/BoF/bTc/raEXi5g==
+sass-embedded-android-x64@2.1.0:
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/sass-embedded-android-x64/-/sass-embedded-android-x64-2.1.0.tgz#a7e347e0e336a9b5529fe236f6e80dcbdf27265b"
+  integrity sha512-L2R5t/X0DU02YN8MOWot7hMqzoRVeKbW95GQ9ZHTFxpFAqDxDgV8f4rM63vZqLoyQS+X7CtsiP6uMcEPTXUShA==
 
-sass-embedded-darwin-arm64@1.109.0:
-  version "1.109.0"
-  resolved "https://registry.yarnpkg.com/sass-embedded-darwin-arm64/-/sass-embedded-darwin-arm64-1.109.0.tgz#3a8a4fac1af853b9a09105cb23132d7d2ea363ff"
-  integrity sha512-te+VQs0TeAWDyI6kPqVL5RJK39Aglvt6FgjTvKdp3lTYCJCvkDy28dxMFf8u6NXAomeXtFb40Nc4959H9wh0Zw==
+sass-embedded-darwin-arm64@2.1.0:
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/sass-embedded-darwin-arm64/-/sass-embedded-darwin-arm64-2.1.0.tgz#e379f386f59871606f70602a7a39e5dc339c25ec"
+  integrity sha512-CMhVkQTiiA7WWRGQpbMBGUNZt3meI+dTSygDBJQImFlV/g6ZeyVaVcokIYPrQmAvsLSxcgmMeUm8dehvKXtziw==
 
-sass-embedded-darwin-x64@1.109.0:
-  version "1.109.0"
-  resolved "https://registry.yarnpkg.com/sass-embedded-darwin-x64/-/sass-embedded-darwin-x64-1.109.0.tgz#dc4459eba0bd426805c24ebcca778d6737a21e0d"
-  integrity sha512-86+qgh7nZM4hp8aqNd2QQ0ffWIq6q5mICQXxzalTlR2iIkugtu8nkURYab7sqlohNCtuSmNn7eorUVsWGGAE/A==
+sass-embedded-darwin-x64@2.1.0:
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/sass-embedded-darwin-x64/-/sass-embedded-darwin-x64-2.1.0.tgz#d9d8ee5ff1fb2eef6b3553c30fa0b2ba8af43243"
+  integrity sha512-Ce95NmRdl9Ny5DqexnKYrXvNLs6joulvcBr/o31y/FYb2YUCngh+si1lzlwrIVLYEXMfv4kwjfvhvUU9cV+mxQ==
 
-sass-embedded-linux-arm64@1.109.0:
-  version "1.109.0"
-  resolved "https://registry.yarnpkg.com/sass-embedded-linux-arm64/-/sass-embedded-linux-arm64-1.109.0.tgz#e69e7cd1aea95be5ef812f98369ab5b55081ea05"
-  integrity sha512-RtYH+oLqoPwhKewE/y5pAwwpOr6kSVlZr4/UF0EJ03A/NnS6vIq/lgVjUI6BKh+ggUS4a4hTPLEkRQQ0PPHXHA==
+sass-embedded-linux-arm64@2.1.0:
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/sass-embedded-linux-arm64/-/sass-embedded-linux-arm64-2.1.0.tgz#cc4b73caf12672200bfd1d1528d102a917228c71"
+  integrity sha512-AHWf3NagvRIKWZZ419LOJiMS5jBaPQFd71FiWogbOQjZGo32kMmIJIVIWih7VDEvzdRlwZE5cNTFEBWvz0LnSw==
 
-sass-embedded-linux-arm@1.109.0:
-  version "1.109.0"
-  resolved "https://registry.yarnpkg.com/sass-embedded-linux-arm/-/sass-embedded-linux-arm-1.109.0.tgz#73a0b5f9ea585f0af692ff1922483c27382a819f"
-  integrity sha512-2oHX0wIeJCObHaYKVlouBSIrXS56t9MPGyThQyhlX9Q6Wuh1x/D++jsJN7Mz+GQUIMX+0z3EpsY6ZShly5nVSw==
+sass-embedded-linux-arm@2.1.0:
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/sass-embedded-linux-arm/-/sass-embedded-linux-arm-2.1.0.tgz#ecaba2230c313ba09c663d9a3b5788d34f2c1db8"
+  integrity sha512-RCD1BF8gRE5Vo12/KnGLzxFlWUuiWKOFdG1szzzWd4nbkVTYA1+848YkXLn/MDGox926GXhNgThQneU2zteM+w==
 
-sass-embedded-linux-musl-arm64@1.109.0:
-  version "1.109.0"
-  resolved "https://registry.yarnpkg.com/sass-embedded-linux-musl-arm64/-/sass-embedded-linux-musl-arm64-1.109.0.tgz#af66403fc4f1c5b2bd07cca1b1427572e6bb5c85"
-  integrity sha512-MLYK65DJmKSdiMLgw3ynPu48ReWhC0KaTb4hPCC6RMbC69KWQU9KFVlLQ2bjDKilxzvEnurYVRYFRcYJ4qAr2w==
+sass-embedded-linux-musl-arm64@2.1.0:
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/sass-embedded-linux-musl-arm64/-/sass-embedded-linux-musl-arm64-2.1.0.tgz#7f62114d4c3378078b65cf4678518968295e8827"
+  integrity sha512-E+wgfx9qu6HjwrmBi188JhjGNojXtTjJM+G/Wl7iy1gKlxXIW/ReCj0BSx9H3jEQLgG3esWi6LnSW0Wcof12dA==
 
-sass-embedded-linux-musl-arm@1.109.0:
-  version "1.109.0"
-  resolved "https://registry.yarnpkg.com/sass-embedded-linux-musl-arm/-/sass-embedded-linux-musl-arm-1.109.0.tgz#931c9b592a23bbe774748d8ec7bbeaab842eccb2"
-  integrity sha512-gbbhvcPXpyHC9EWpcrmCwZDM9dMz2y9RjzQqmuLVAbtxsS+KbH/ruQy4cdZOyMJZ+tZqRpv+2dY65MjV36yMnA==
+sass-embedded-linux-musl-arm@2.1.0:
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/sass-embedded-linux-musl-arm/-/sass-embedded-linux-musl-arm-2.1.0.tgz#8f307bac43fe7d70b0721dd057bced115d44632e"
+  integrity sha512-4Fe7cnl9c5ZKFIfL9cYSNNhMh3KXBlaN+ACwPiAt69xF6ec78EVAPX7dfUFwAJV5/sQbogwznMqQVByjElyv2Q==
 
-sass-embedded-linux-musl-riscv64@1.109.0:
-  version "1.109.0"
-  resolved "https://registry.yarnpkg.com/sass-embedded-linux-musl-riscv64/-/sass-embedded-linux-musl-riscv64-1.109.0.tgz#610f4f7c23ff3652c77a02c32764b7ed509bd4a2"
-  integrity sha512-dHeebC4f2UQEPgTVguFkIH456P47lcmrI8F0leTQK0KCb9wdCyz+AWkbam4Jd/DxE0XeE9FS7YNlAKZTHHGWkA==
+sass-embedded-linux-musl-riscv64@2.1.0:
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/sass-embedded-linux-musl-riscv64/-/sass-embedded-linux-musl-riscv64-2.1.0.tgz#995b1b4f6e19233b2972015c9476b1ba09a169a0"
+  integrity sha512-nFhv/8/Ag8iM/ExvjZ22XZzhjUfaQmE3bKitrx1M1zMUND7P55z9k+7Aybmh0CAYf1EqzISPrYUN2kwZ3YgMLQ==
 
-sass-embedded-linux-musl-x64@1.109.0:
-  version "1.109.0"
-  resolved "https://registry.yarnpkg.com/sass-embedded-linux-musl-x64/-/sass-embedded-linux-musl-x64-1.109.0.tgz#d450fffdb6db5981b1f88722ded4b08b807ae5dd"
-  integrity sha512-7MvyZgb6cWBKOhEwKQ5TWTSIwSdJH2a8aEyJdYkvjslDa4R9rhewgH0irbzblPdVnb4RE8mq7tBVe7xFZhl4qw==
+sass-embedded-linux-musl-x64@2.1.0:
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/sass-embedded-linux-musl-x64/-/sass-embedded-linux-musl-x64-2.1.0.tgz#44466220d2c6704f7b58ad6737312076c158e082"
+  integrity sha512-OLBdNv5GhT5RfS1BceMcIMPF6ynJgFutQ5QEY3yXDVG5IIIJ01Pb4G5zV8CAuICKd+p0KO1fHQiTtZbVVcerwA==
 
-sass-embedded-linux-riscv64@1.109.0:
-  version "1.109.0"
-  resolved "https://registry.yarnpkg.com/sass-embedded-linux-riscv64/-/sass-embedded-linux-riscv64-1.109.0.tgz#b34f0c98bed4cef6bb55d44d19f8fdd911d3c403"
-  integrity sha512-L7gamgvuMxti0BltOar2Dl3E/8hZkDYIgXstm2XpEXAdunkxFI1oAaW0XhKiSRpINycXfISQ3AMxTMamFA8cRg==
+sass-embedded-linux-riscv64@2.1.0:
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/sass-embedded-linux-riscv64/-/sass-embedded-linux-riscv64-2.1.0.tgz#76d7e8d94b8dba5036536a7e177b8b26f16f18b6"
+  integrity sha512-3uMvXnsey5oxy39gi8YW8jTBheJNkOhLjsPHtJq0xO8pMmqszOxkpF1vIVVNKGNprSOWZj86dTsURgGMdS0R0A==
 
-sass-embedded-linux-x64@1.109.0:
-  version "1.109.0"
-  resolved "https://registry.yarnpkg.com/sass-embedded-linux-x64/-/sass-embedded-linux-x64-1.109.0.tgz#d8d293cd8ba6a701c44115edd11de9bcd548dd93"
-  integrity sha512-QZxw2a5tCcsq8Is8Fs2npdEFWI1fZHh35oK1QzsJbCIJclxJsZjYMNCCtsO8/t7aFO6YProZdEVvp0kRV0N8+A==
+sass-embedded-linux-x64@2.1.0:
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/sass-embedded-linux-x64/-/sass-embedded-linux-x64-2.1.0.tgz#c2e8e6c4d9b23487cd30f33a4c7df48f0f65985a"
+  integrity sha512-qMJ1A3vIoHbIrV1293OpHe9/tvWLVPRs51PCgDH7XPH8BxgDN1jtdI5bd/3gwHVzO1UsC4s0gty+oH2+nNt+DQ==
 
-sass-embedded-unknown-all@1.109.0:
-  version "1.109.0"
-  resolved "https://registry.yarnpkg.com/sass-embedded-unknown-all/-/sass-embedded-unknown-all-1.109.0.tgz#e8049a768cb820f7043d0b83fdef83610e12333b"
-  integrity sha512-sLtA+uPq1ojfyJz33Oel1qVMLMHsp8YUk7x8T4Zg75wYMRfTJaKaUe+LFIr1dH5+o/UhX730DSuxkZMMV7jv3Q==
+sass-embedded-unknown-all@2.1.0:
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/sass-embedded-unknown-all/-/sass-embedded-unknown-all-2.1.0.tgz#0b9f57e4be081b6c880d88aa0bbc347a8162be26"
+  integrity sha512-7BSmIE3FN7NKtry0s+d7v9bKlHtSS4bZ9sLsgIFhXsSs6o5wBOjDVG/ft92Md2sSE/ZNIvHoAdeJeGiaLqttUQ==
   dependencies:
-    sass "1.109.0"
+    sass "2.1.0"
 
-sass-embedded-win32-arm64@1.109.0:
-  version "1.109.0"
-  resolved "https://registry.yarnpkg.com/sass-embedded-win32-arm64/-/sass-embedded-win32-arm64-1.109.0.tgz#d7cea76f63d34ab4ce7441d5eff13a3202d4e9e5"
-  integrity sha512-n3Qole8+YRPWqSpix6KfMP6jQmXvP0xMgFl+UlkjFGXbxjdZqtaAyeF3HRf6uQFURiAI0WWdN2oxbZy/wX8EOg==
+sass-embedded-win32-arm64@2.1.0:
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/sass-embedded-win32-arm64/-/sass-embedded-win32-arm64-2.1.0.tgz#10f13a3a87a6a5211f297de42a4e7d6c0caae6a3"
+  integrity sha512-/fMyso1U8sL9vx/Q1au7CrTNW/o+cbb6bq//6H3GGRAvtFLWc5u86Q70ZKjEdoKCk3ho2KLX1/LhFsEqPqsVkg==
 
-sass-embedded-win32-x64@1.109.0:
-  version "1.109.0"
-  resolved "https://registry.yarnpkg.com/sass-embedded-win32-x64/-/sass-embedded-win32-x64-1.109.0.tgz#673e0f0efa50e43344f8ddd367bba83a51b14ba8"
-  integrity sha512-EC9Wp+qtI1GQqL6jGq+v5iwUmrpX+WWvLoJsN1oUODld7N8vhxRai7PyrEuAghlcrvQb4l+oVrokVzoWAp3T7Q==
+sass-embedded-win32-x64@2.1.0:
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/sass-embedded-win32-x64/-/sass-embedded-win32-x64-2.1.0.tgz#6b67974c4e8637762ad1585715712a717540dd98"
+  integrity sha512-FO7ic7YZpfhE4me0Fun9bYP1i7KxobibmY29JL1XicyEetWAghuQLu7UarHsIRLqghjwz9KwU6A3heEjnvokbQ==
 
-sass-embedded@^1.109.0:
-  version "1.109.0"
-  resolved "https://registry.yarnpkg.com/sass-embedded/-/sass-embedded-1.109.0.tgz#f9cdd9616081d6e4e44be5a6143e77b05056f48b"
-  integrity sha512-BLjwxYEGU+NHztChPdJbIicO1Mf8eqmX0wCiB4U6zYqPf1qnEsU0PdLYRLvm1/1aYKOh/dlFTat+NU3wIHTs4Q==
+sass-embedded@^2.1.0:
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/sass-embedded/-/sass-embedded-2.1.0.tgz#6813bb6066083de38e6e09d30251ffcec48a0582"
+  integrity sha512-PoeZ1HT9zfaaI1Imr4wqk7zXyGEpBfgvbJa2dxXUPk6dqVB+3JiM6JUuQVgC8OJZy3ARPsQ84Thlv5LqWN0q2g==
   dependencies:
     "@bufbuild/protobuf" "^2.5.0"
     colorjs.io "^0.7.0"
     immutable "^5.1.5"
     rxjs "^7.4.0"
+    source-map-js "^1.0.2"
     supports-color "^8.1.1"
     sync-child-process "^1.0.2"
     varint "^6.0.0"
   optionalDependencies:
-    sass-embedded-all-unknown "1.109.0"
-    sass-embedded-android-arm "1.109.0"
-    sass-embedded-android-arm64 "1.109.0"
-    sass-embedded-android-riscv64 "1.109.0"
-    sass-embedded-android-x64 "1.109.0"
-    sass-embedded-darwin-arm64 "1.109.0"
-    sass-embedded-darwin-x64 "1.109.0"
-    sass-embedded-linux-arm "1.109.0"
-    sass-embedded-linux-arm64 "1.109.0"
-    sass-embedded-linux-musl-arm "1.109.0"
-    sass-embedded-linux-musl-arm64 "1.109.0"
-    sass-embedded-linux-musl-riscv64 "1.109.0"
-    sass-embedded-linux-musl-x64 "1.109.0"
-    sass-embedded-linux-riscv64 "1.109.0"
-    sass-embedded-linux-x64 "1.109.0"
-    sass-embedded-unknown-all "1.109.0"
-    sass-embedded-win32-arm64 "1.109.0"
-    sass-embedded-win32-x64 "1.109.0"
+    sass-embedded-all-unknown "2.1.0"
+    sass-embedded-android-arm "2.1.0"
+    sass-embedded-android-arm64 "2.1.0"
+    sass-embedded-android-riscv64 "2.1.0"
+    sass-embedded-android-x64 "2.1.0"
+    sass-embedded-darwin-arm64 "2.1.0"
+    sass-embedded-darwin-x64 "2.1.0"
+    sass-embedded-linux-arm "2.1.0"
+    sass-embedded-linux-arm64 "2.1.0"
+    sass-embedded-linux-musl-arm "2.1.0"
+    sass-embedded-linux-musl-arm64 "2.1.0"
+    sass-embedded-linux-musl-riscv64 "2.1.0"
+    sass-embedded-linux-musl-x64 "2.1.0"
+    sass-embedded-linux-riscv64 "2.1.0"
+    sass-embedded-linux-x64 "2.1.0"
+    sass-embedded-unknown-all "2.1.0"
+    sass-embedded-win32-arm64 "2.1.0"
+    sass-embedded-win32-x64 "2.1.0"
 
-sass@1.109.0:
-  version "1.109.0"
-  resolved "https://registry.yarnpkg.com/sass/-/sass-1.109.0.tgz#e071643a0ea6f02124d73354b6e628f66029910d"
-  integrity sha512-tjCm9Z8mutJQqosjpjrupwdUNo47XyH7l4oqvURS/Gyz1WlBeEV+Jo0ZOyhlIZrmFi+2Zz196Sa/bkX8l1lPRw==
+sass@2.1.0:
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/sass/-/sass-2.1.0.tgz#4019516994b9a9e70768acba9a21b1479f17c4d8"
+  integrity sha512-H7D6hisn2FtUX4w4wWIuhphVdr9ApcPD6Cn1K6ts/leVtOSUtnT03ZcBGhTHTEy3F6nkF6hQiLWSyP5Slx1l1Q==
   dependencies:
     chokidar "^5.0.0"
     immutable "^5.1.5"
@@ -7873,12 +7868,7 @@ smob@^1.0.0:
   resolved "https://registry.yarnpkg.com/smob/-/smob-1.6.2.tgz#190b94c25530c631a7ccc63de0d4c0087222d21d"
   integrity sha512-RQsvleCbF8cVHEv+xuDGaA4pOizFqJ0GgjtMSRo6oP8pnN7WsigHgVGey6aILRBKv4W2YOMHLqbKdnB6hpB9fw==
 
-"source-map-js@>=0.6.2 <2.0.0", source-map-js@^1.2.1, source-map-js@^1.2.2:
-  version "1.2.2"
-  resolved "https://registry.yarnpkg.com/source-map-js/-/source-map-js-1.2.2.tgz#79fb88d97535a21cb27162cb05d211b67acea4ab"
-  integrity sha512-KGj/8Y43x35aZVDtt+J4mK1hoLGHULMYfSkODJNQjNDC3oW1PqPoxMwo0pLUsWM/UEGzON/NxeHywEfNXNP3Vw==
-
-source-map-js@^1.2.4, source-map-js@^1.3.0:
+"source-map-js@>=0.6.2 <2.0.0", source-map-js@^1.0.2, source-map-js@^1.2.1, source-map-js@^1.2.2, source-map-js@^1.2.4, source-map-js@^1.3.0:
   version "1.3.0"
   resolved "https://registry.yarnpkg.com/source-map-js/-/source-map-js-1.3.0.tgz#4456112bd033ae3ed9feaa584bec4f08a409b727"
   integrity sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==
@@ -8800,13 +8790,13 @@ vue-router@^5.5.3:
     unplugin "^3.7.0"
     unplugin-utils "^0.3.2"
 
-vue-tsc@3.4.1:
-  version "3.4.1"
-  resolved "https://registry.yarnpkg.com/vue-tsc/-/vue-tsc-3.4.1.tgz#09202056667feab33ea241c369edbf83d718e6f5"
-  integrity sha512-0ACJCrew8n0/eEMGcLNlBii7rBfQ4DK8l0SnNtA7PC9M91rCkRw9daYBkakAShJwOMhJPxOa6dgKA+m6qtIzsQ==
+vue-tsc@3.4.3:
+  version "3.4.3"
+  resolved "https://registry.yarnpkg.com/vue-tsc/-/vue-tsc-3.4.3.tgz#bac1e17c0af306dcaaaba4cb6f931e4ff84db51b"
+  integrity sha512-R7/65dXGOWkfE66xu4QX64KI24GtfNKUvtd718vWNVIMuSl9pqXdbHhBWahsqxEx2TKVOhPxApvme3pVMJqStQ==
   dependencies:
-    "@volar/typescript" "2.4.33"
-    "@vue/language-core" "3.4.1"
+    "@volar/typescript" "2.4.34"
+    "@vue/language-core" "3.4.3"
 
 vue@3.5.47, vue@^3.5.46:
   version "3.5.47"
@@ -8819,14 +8809,14 @@ vue@3.5.47, vue@^3.5.46:
     "@vue/server-renderer" "3.5.47"
     "@vue/shared" "3.5.47"
 
-vuetify-nuxt-module@1.0.0-rc.8:
-  version "1.0.0-rc.8"
-  resolved "https://registry.yarnpkg.com/vuetify-nuxt-module/-/vuetify-nuxt-module-1.0.0-rc.8.tgz#5fdd1acecb2cfad24e5c44e1cbcad1a3b397579d"
-  integrity sha512-3jlVAKIilEzxsJUnvef0u6q+rgECD1IZQnzL2iTkArPCYTPIE4GWlCfgAklYvbJHxg9E7ktUXJFASrpoWIRSpQ==
+vuetify-nuxt-module@1.0.0-rc.9:
+  version "1.0.0-rc.9"
+  resolved "https://registry.yarnpkg.com/vuetify-nuxt-module/-/vuetify-nuxt-module-1.0.0-rc.9.tgz#3961ea12e9f650b933b7636b3a6f2e0d970d69dd"
+  integrity sha512-5m7Hw2Sg1ttiT9BZOh1euJz5V2R7H/eP0cKhprnGRJ8DgicudCtH3mzGTXv7gOdaMupSYlp6xkbKKvKKhYIoBA==
   dependencies:
     "@nuxt/kit" "^4.5.2"
     "@vuetify/loader-shared" "^2.1.2"
-    "@vuetify/unplugin-styles" "^1.0.0-rc.1"
+    "@vuetify/unplugin-styles" "^1.0.0-rc.2"
     defu "^6.1.7"
     local-pkg "^1.2.1"
     pathe "^2.0.3"
@@ -8835,10 +8825,10 @@ vuetify-nuxt-module@1.0.0-rc.8:
     ufo "^1.6.4"
     unconfig "^7.5.0"
 
-vuetify@4.4.0:
-  version "4.4.0"
-  resolved "https://registry.yarnpkg.com/vuetify/-/vuetify-4.4.0.tgz#aa33c6c7a84a4ca700978ed1f199083c2c994595"
-  integrity sha512-t8xNtOfuvw0qONEiFwSx5PeS1xPkcJNo4DPfu0X7s9DTt/XIkN3Qtd1d1KFHTmziCmgcv2Dih12/guxf3neVzw==
+vuetify@4.4.1:
+  version "4.4.1"
+  resolved "https://registry.yarnpkg.com/vuetify/-/vuetify-4.4.1.tgz#96a65055ddc384bc72fae3bee6f9a4572c6e3d15"
+  integrity sha512-V0Gx0oS1hs8vCGYZUzAVyc/nvWHBpAQ+J5EOENqjCjlYGlSOIkLj9evfvgusLDzxcQi13imjwIYOOZSqFvaRNA==
   dependencies:
     "@vuetify/v0" "^1.2.3"
 
