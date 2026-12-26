@@ -11,8 +11,5 @@
   "devDependencies": {},
   "private": true,
   "author": "shin4488",
-  "license": "MIT",
-  "resolutions": {
-    "**/basic-ftp": "6.2.4"
-  }
+  "license": "MIT"
 }

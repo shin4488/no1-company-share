@@ -19,10 +19,6 @@ yarn start
 
 The Firebase authentication tests use local fixtures. The service worker adds the current Firebase ID token to same-origin page navigations, and the server verifies it before the first render. The client subscribes to Firebase authentication changes only after the Nuxt app is mounted, and only the latest notification may update the store. When the signed-in user changes, the post lists reload, and a user who signs out on the bookmark or my-post page returns to home.
 
-## Development TLS dependency
-
-Nuxt CLI and Nitro use a locally patched listhen to replace the vulnerable node-forge dependency. Its source, integrity check, update policy and HTTPS tests are documented in [vendor/listhen/README.md](vendor/listhen/README.md). When installing with `--ignore-scripts`, run `yarn prepare:tls` before any Nuxt command.
-
 ## API access limits
 
 The bookmark, shared-post, company search, Open Graph, user and development-user routes share a limit of 120 requests per minute per authenticated Firebase user. The limiter runs after token verification and before database access, calling the external company search API or fetching external pages. Both `/api/v1` and its `/localhost` compatibility paths share the same counter. Excess requests receive HTTP 429 and a `Retry-After` header. The in-process counter resets on restart and is not shared between replicas.
