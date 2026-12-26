@@ -14,8 +14,7 @@
     "test": "nuxt prepare && yarn typecheck && yarn test:dependencies && vitest run",
     "typecheck": "nuxt typecheck",
     "test:dependencies": "node --test test/*.test.cjs",
-    "test:integration": "nuxt prepare && node integration/api-writes.cjs",
-    "prepare:tls": "node node_modules/listhen/patch.cjs"
+    "test:integration": "nuxt prepare && node integration/api-writes.cjs"
   },
   "dependencies": {
     "@mdi/font": "7.4.47",
@@ -69,8 +68,6 @@
     "node": "24.x"
   },
   "resolutions": {
-    "**/@grpc/grpc-js": "1.14.5",
-    "**/uuid": "11.1.1",
-    "**/listhen": "file:vendor/listhen"
+    "**/uuid": "11.1.1"
   }
 }
